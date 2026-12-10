@@ -1,0 +1,292 @@
+{
+  "id": "the-attendance-portal",
+  "title": "The Attendance Portal",
+  "description": "Lower gravity and jump over the ledger wall. Find the original register and learn who controls it.",
+  "theme": "office",
+  "width": 2440,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "college-is-cursed",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2440,
+    "height": 400
+  },
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 302,
+      "width": 38,
+      "height": 50
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2340,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 2090,
+      "y": 312,
+      "width": 36,
+      "height": 40
+    },
+    {
+      "kind": "region",
+      "id": "anchor",
+      "x": 1750,
+      "y": 307,
+      "width": 260,
+      "height": 120
+    },
+    {
+      "kind": "enemy",
+      "id": "ghost",
+      "x": 438,
+      "y": 284,
+      "width": 45,
+      "height": 62,
+      "ref": "ghost",
+      "dormant": true,
+      "range": 80
+    },
+    {
+      "kind": "region",
+      "id": "tear",
+      "x": 310,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "switch",
+      "id": "gravity-lever",
+      "x": 520,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "GRAVITY LEVER [E]"
+    },
+    {
+      "kind": "moving",
+      "id": "ledger-lift",
+      "x": 830,
+      "y": 265,
+      "width": 145,
+      "height": 23
+    },
+    {
+      "kind": "switch",
+      "id": "door-loop",
+      "x": 1130,
+      "y": 188,
+      "width": 138,
+      "height": 328,
+      "text": "REGISTER DOOR [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "original",
+      "x": 1780,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "ORIGINAL REGISTER [E]",
+      "prompt": "The Ghost is in the manifest as a process. What do you do?",
+      "choices": [
+        "Free the process",
+        "Audit the corrupted system"
+      ]
+    },
+    {
+      "id": "gravity-barrier",
+      "kind": "wall",
+      "x": 937,
+      "y": 292,
+      "width": 34,
+      "height": 98
+    }
+  ],
+  "objectives": [
+    {
+      "id": "gravity-step",
+      "type": "switch",
+      "title": "Set the room’s gravity",
+      "target": "gravity-lever",
+      "after": []
+    },
+    {
+      "id": "portal-step",
+      "type": "switch",
+      "title": "Find a way through the register door",
+      "target": "door-loop",
+      "after": [
+        "gravity-step"
+      ]
+    },
+    {
+      "id": "truth",
+      "type": "dialogue",
+      "title": "Decide what to do with the original register",
+      "after": [
+        "portal-step"
+      ]
+    }
+  ],
+  "completion": [
+    "truth"
+  ],
+  "events": [
+    {
+      "id": "fall-through",
+      "when": "enter",
+      "target": "tear",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "ghost"
+        },
+        {
+          "type": "haunt",
+          "text": "Attendance Ghost: Look around. They have me trapped in a spreadsheet.",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "light-gravity",
+      "when": "objective",
+      "target": "gravity-step",
+      "actions": [
+        {
+          "type": "gravity",
+          "value": 0.75
+        },
+        {
+          "type": "attendance",
+          "value": 14
+        },
+        {
+          "type": "dialogue",
+          "text": "Gravity reduced. The percentage stays exactly as petty."
+        }
+      ]
+    },
+    {
+      "id": "page-turn",
+      "when": "objective",
+      "target": "portal-step",
+      "actions": [
+        {
+          "type": "teleport",
+          "target": "player",
+          "x": 1585,
+          "y": 300
+        },
+        {
+          "type": "gravity",
+          "value": 1.1
+        },
+        {
+          "type": "attendance",
+          "value": 16
+        }
+      ]
+    },
+    {
+      "id": "ghost-interruption",
+      "when": "interact",
+      "target": "original",
+      "actions": [
+        {
+          "type": "haunt",
+          "text": "Attendance Ghost: Before you answer, please don’t select Delete Process."
+        }
+      ]
+    },
+    {
+      "id": "reveal-0",
+      "when": "choice",
+      "target": "original-0",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "truth"
+        },
+        {
+          "type": "attendance",
+          "value": 16
+        },
+        {
+          "type": "spawn",
+          "target": "ghost"
+        },
+        {
+          "type": "haunt",
+          "text": "Attendance Ghost: The HOD is another client. The system keeps its real address off campus.",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "reveal-1",
+      "when": "choice",
+      "target": "original-1",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "truth"
+        },
+        {
+          "type": "attendance",
+          "value": 16
+        },
+        {
+          "type": "spawn",
+          "target": "ghost"
+        },
+        {
+          "type": "haunt",
+          "text": "Attendance Ghost: The HOD is another client. The system keeps its real address off campus.",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "office",
+  "music": "office",
+  "seed": 573,
+  "parTime": 70,
+  "rewards": [
+    "the-attendance-portal-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "college-story",
+    "register-dimension"
+  ],
+  "goalCount": 0,
+  "attendance": {
+    "initial": 37.5,
+    "thresholds": [
+      75,
+      60,
+      40
+    ],
+    "ghost": "ghost",
+    "safe": [
+      "anchor",
+      "save"
+    ]
+  }
+}

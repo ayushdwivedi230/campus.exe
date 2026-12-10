@@ -1,0 +1,180 @@
+{
+  "id": "the-great-canteen-rebellion",
+  "title": "The Great Canteen Rebellion",
+  "description": "Use the service controls to drop the trays and end the food revolt.",
+  "chapter": "reality-corrupted",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 2130,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2130,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "the-great-canteen-rebellion-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "reality-story",
+    "college-canteen"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1800,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2035,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "npc",
+      "id": "goblin",
+      "x": 873,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "samosa",
+      "dormant": false
+    },
+    {
+      "kind": "npc",
+      "id": "food-swarm",
+      "x": 1310,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "swarm",
+      "dormant": false
+    },
+    {
+      "kind": "box",
+      "id": "crate",
+      "x": 550,
+      "y": 318,
+      "width": 42,
+      "height": 42,
+      "dormant": false
+    },
+    {
+      "kind": "falling",
+      "id": "tray",
+      "x": 860,
+      "y": 160,
+      "width": 75,
+      "height": 31,
+      "dormant": true
+    },
+    {
+      "kind": "breakable",
+      "id": "counter",
+      "x": 1140,
+      "y": 274,
+      "width": 129,
+      "height": 20,
+      "dormant": false
+    },
+    {
+      "kind": "switch",
+      "id": "tray-release",
+      "x": 627,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "RELEASE TRAYS [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "till",
+      "x": 1700,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "NEGOTIATE AT TILL [E]"
+    }
+  ],
+  "events": [
+    {
+      "id": "tray-release-rule",
+      "when": "objective",
+      "target": "release",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "tray"
+        },
+        {
+          "type": "shock",
+          "x": 905
+        }
+      ]
+    },
+    {
+      "id": "truce-rule",
+      "when": "objective",
+      "target": "truce",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "goblin"
+        },
+        {
+          "type": "despawn",
+          "target": "food-swarm"
+        },
+        {
+          "type": "dialogue",
+          "text": "The Goblin agrees to stop throwing lunch if you put it on the menu."
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "release",
+      "type": "switch",
+      "title": "Release the trays",
+      "target": "tray-release",
+      "after": []
+    },
+    {
+      "id": "truce",
+      "type": "switch",
+      "title": "Negotiate a canteen truce",
+      "target": "till",
+      "after": [
+        "release"
+      ]
+    }
+  ],
+  "completion": [
+    "truce"
+  ]
+}

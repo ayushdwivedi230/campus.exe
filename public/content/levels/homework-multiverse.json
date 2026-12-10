@@ -1,0 +1,218 @@
+{
+  "id": "homework-multiverse",
+  "title": "Homework Multiverse",
+  "description": "Collect the original pages and pick a portal to seal the notebook swarm.",
+  "chapter": "reality-corrupted",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 2300,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2300,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "homework-multiverse-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "reality-story",
+    "register-dimension",
+    "paper-throw"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1970,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2205,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "npc",
+      "id": "zombie",
+      "x": 615,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "zombie",
+      "dormant": false
+    },
+    {
+      "kind": "npc",
+      "id": "swarm",
+      "x": 1030,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "swarm",
+      "dormant": false
+    },
+    {
+      "kind": "enemy",
+      "id": "pdf",
+      "x": 1470,
+      "y": 250,
+      "width": 55,
+      "height": 56,
+      "ref": "paper",
+      "range": 85,
+      "dormant": false
+    },
+    {
+      "kind": "item",
+      "id": "page-a",
+      "x": 469,
+      "y": 284,
+      "width": 30,
+      "height": 32
+    },
+    {
+      "kind": "item",
+      "id": "page-b",
+      "x": 1130,
+      "y": 284,
+      "width": 30,
+      "height": 32
+    },
+    {
+      "kind": "switch",
+      "id": "blue",
+      "x": 1580,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "BLUE NOTEBOOK DOOR [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "amber",
+      "x": 1770,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "AMBER NOTEBOOK DOOR [E]"
+    }
+  ],
+  "events": [
+    {
+      "id": "seal-blue-out",
+      "when": "objective",
+      "target": "blue-out",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "seal"
+        },
+        {
+          "type": "despawn",
+          "target": "swarm"
+        },
+        {
+          "type": "teleport",
+          "target": "player",
+          "x": 1940,
+          "y": 300
+        },
+        {
+          "type": "dialogue",
+          "text": "The homework is due in exactly one universe now."
+        }
+      ]
+    },
+    {
+      "id": "seal-amber-out",
+      "when": "objective",
+      "target": "amber-out",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "seal"
+        },
+        {
+          "type": "despawn",
+          "target": "swarm"
+        },
+        {
+          "type": "teleport",
+          "target": "player",
+          "x": 1940,
+          "y": 300
+        },
+        {
+          "type": "dialogue",
+          "text": "The homework is due in exactly one universe now."
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "pages",
+      "type": "collect",
+      "title": "Recover both source pages",
+      "after": [],
+      "count": 2
+    },
+    {
+      "id": "blue-out",
+      "type": "switch",
+      "title": "Use the blue door",
+      "target": "blue",
+      "after": [
+        "pages"
+      ],
+      "optional": true
+    },
+    {
+      "id": "amber-out",
+      "type": "switch",
+      "title": "Use the amber door",
+      "target": "amber",
+      "after": [
+        "pages"
+      ],
+      "optional": true
+    },
+    {
+      "id": "seal",
+      "type": "sequence",
+      "title": "Seal the notebook swarm",
+      "after": [],
+      "anyOf": [
+        "blue-out",
+        "amber-out"
+      ]
+    }
+  ],
+  "completion": [
+    "seal"
+  ]
+}

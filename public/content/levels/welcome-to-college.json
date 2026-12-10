@@ -1,0 +1,238 @@
+{
+  "id": "welcome-to-college",
+  "title": "Welcome to College",
+  "description": "Meet Bro.exe, the Topper and the HOD. Find out what the register wants.",
+  "theme": "campus",
+  "width": 1950,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "college-is-cursed",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1950,
+    "height": 400
+  },
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 302,
+      "width": 38,
+      "height": 50
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 1850,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1600,
+      "y": 312,
+      "width": 36,
+      "height": 40
+    },
+    {
+      "kind": "npc",
+      "id": "bro",
+      "x": 367,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "bro",
+      "dormant": false
+    },
+    {
+      "kind": "npc",
+      "id": "topper",
+      "x": 700,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "topper",
+      "dormant": false
+    },
+    {
+      "kind": "npc",
+      "id": "hod",
+      "x": 1070,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "hod",
+      "dormant": false,
+      "temper": "neutral"
+    },
+    {
+      "kind": "switch",
+      "id": "orientation",
+      "x": 370,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "ORIENTATION [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "topper-tip",
+      "x": 715,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "TOPPER [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "register",
+      "x": 1340,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "NEW REGISTER [E]"
+    },
+    {
+      "kind": "secret",
+      "id": "lost-and-found",
+      "x": 1530,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "item",
+      "id": "campus-map",
+      "x": 1530,
+      "y": 283,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "comedy-topper-aura",
+      "kind": "region",
+      "x": 795,
+      "y": 286,
+      "width": 92,
+      "height": 152
+    }
+  ],
+  "objectives": [
+    {
+      "id": "orientation-done",
+      "type": "switch",
+      "title": "Find Bro.exe at orientation",
+      "target": "orientation",
+      "after": []
+    },
+    {
+      "id": "tip",
+      "type": "switch",
+      "title": "Ask the Topper about the rules",
+      "target": "topper-tip",
+      "after": [
+        "orientation-done"
+      ]
+    },
+    {
+      "id": "signature",
+      "type": "switch",
+      "title": "Sign the mysterious register",
+      "target": "register",
+      "after": [
+        "tip"
+      ]
+    },
+    {
+      "id": "campus-secret",
+      "type": "collect",
+      "title": "Find the lost orientation map",
+      "target": "campus-map",
+      "after": [],
+      "hidden": true,
+      "optional": true
+    }
+  ],
+  "completion": [
+    "signature"
+  ],
+  "events": [
+    {
+      "id": "arrival",
+      "when": "enter",
+      "target": "start",
+      "actions": [
+        {
+          "type": "cinematic",
+          "text": "Narrator: School se nikla hai, system se nahi.",
+          "x": 230,
+          "y": 237
+        }
+      ]
+    },
+    {
+      "id": "freedom",
+      "when": "interact",
+      "target": "orientation",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Bro.exe: Finally, freedom. Except at 8 AM, on Thursdays, and in front of the HOD."
+        }
+      ]
+    },
+    {
+      "id": "advice",
+      "when": "interact",
+      "target": "topper-tip",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Topper: The HOD only trusts the register. The register only trusts itself."
+        }
+      ]
+    },
+    {
+      "id": "signature-read",
+      "when": "objective",
+      "target": "signature",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "HOD: The register says you are present. It also says it saw you sleeping."
+        }
+      ]
+    },
+    {
+      "id": "cue-topper-aura",
+      "when": "enter",
+      "target": "comedy-topper-aura",
+      "actions": [
+        {
+          "type": "comedy",
+          "target": "topper-aura"
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "campus",
+  "music": "campus",
+  "seed": 573,
+  "parTime": 70,
+  "rewards": [
+    "welcome-to-college-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "college-story",
+    "college-quad"
+  ],
+  "goalCount": 0
+}

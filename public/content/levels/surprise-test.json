@@ -1,0 +1,204 @@
+{
+  "id": "surprise-test",
+  "title": "Surprise Test",
+  "description": "Answer both blackboards. Wrong answers summon trouble. You can try again.",
+  "theme": "campus",
+  "width": 1920,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "school-is-not-normal",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1920,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 1820,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "save",
+      "kind": "checkpoint",
+      "x": 1550,
+      "y": 311,
+      "width": 36,
+      "height": 35
+    },
+    {
+      "id": "first",
+      "kind": "switch",
+      "x": 390,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "QUESTION ONE [E]",
+      "prompt": "The board says PRESS THE QUIET OPTION.",
+      "choices": [
+        "Whisper",
+        "Air horn"
+      ]
+    },
+    {
+      "id": "wrong-answer",
+      "kind": "falling",
+      "x": 540,
+      "y": 170,
+      "width": 65,
+      "height": 37,
+      "dormant": true
+    },
+    {
+      "id": "book",
+      "kind": "npc",
+      "x": 820,
+      "y": 300,
+      "width": 50,
+      "height": 70,
+      "ref": "zombie",
+      "dormant": false
+    },
+    {
+      "id": "board",
+      "kind": "moving",
+      "x": 1100,
+      "y": 276,
+      "width": 108,
+      "height": 21
+    },
+    {
+      "id": "second",
+      "kind": "switch",
+      "x": 1380,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "QUESTION TWO [E]",
+      "prompt": "Which shape rolls down a slope?",
+      "choices": [
+        "Square",
+        "Circle"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "q-one",
+      "type": "dialogue",
+      "title": "Answer the first blackboard"
+    },
+    {
+      "id": "q-two",
+      "type": "dialogue",
+      "title": "Answer the second blackboard",
+      "after": [
+        "q-one"
+      ]
+    }
+  ],
+  "completion": [
+    "q-two"
+  ],
+  "events": [
+    {
+      "id": "whisper",
+      "when": "choice",
+      "target": "first-0",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "q-one"
+        },
+        {
+          "type": "stun",
+          "target": "book",
+          "value": 10000
+        },
+        {
+          "type": "dialogue",
+          "text": "Correct. The textbook has been muted."
+        }
+      ]
+    },
+    {
+      "id": "horn",
+      "when": "choice",
+      "target": "first-1",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "wrong-answer"
+        },
+        {
+          "type": "dialogue",
+          "text": "You summoned remedial furniture. Try again."
+        }
+      ]
+    },
+    {
+      "id": "square",
+      "when": "choice",
+      "target": "second-0",
+      "actions": [
+        {
+          "type": "shock",
+          "x": 1410
+        },
+        {
+          "type": "dialogue",
+          "text": "The square would like to appeal. Try again."
+        }
+      ]
+    },
+    {
+      "id": "circle",
+      "when": "choice",
+      "target": "second-1",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "q-two"
+        },
+        {
+          "type": "stun",
+          "target": "book",
+          "value": 10000
+        },
+        {
+          "type": "dialogue",
+          "text": "Correct. The final question has rolled away."
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "campus",
+  "music": "campus",
+  "seed": 143,
+  "parTime": 50,
+  "rewards": [
+    "surprise-test-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "school-story",
+    "classroom",
+    "paper-throw"
+  ],
+  "goalCount": 0
+}

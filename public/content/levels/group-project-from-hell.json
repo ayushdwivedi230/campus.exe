@@ -1,0 +1,251 @@
+{
+  "id": "group-project-from-hell",
+  "title": "Group Project From Hell",
+  "description": "Find teammates, recover the stolen drive and build a project demo.",
+  "theme": "campus",
+  "width": 2270,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "college-is-cursed",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2270,
+    "height": 400
+  },
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 302,
+      "width": 38,
+      "height": 50
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2170,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1920,
+      "y": 312,
+      "width": 36,
+      "height": 40
+    },
+    {
+      "kind": "npc",
+      "id": "bro",
+      "x": 400,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "bro",
+      "dormant": false
+    },
+    {
+      "kind": "npc",
+      "id": "topper",
+      "x": 760,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "topper",
+      "dormant": false
+    },
+    {
+      "kind": "switch",
+      "id": "assign-bro",
+      "x": 400,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "ASSIGN BRO [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "assign-topper",
+      "x": 770,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "ASSIGN TOPPER [E]"
+    },
+    {
+      "kind": "enemy",
+      "id": "bro-spectre",
+      "x": 470,
+      "y": 284,
+      "width": 45,
+      "height": 62,
+      "ref": "ghost",
+      "dormant": true,
+      "range": 80
+    },
+    {
+      "kind": "enemy",
+      "id": "topper-spectre",
+      "x": 830,
+      "y": 284,
+      "width": 45,
+      "height": 62,
+      "ref": "ghost",
+      "dormant": true,
+      "range": 80
+    },
+    {
+      "kind": "item",
+      "id": "drive",
+      "x": 1140,
+      "y": 283,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "kind": "switch",
+      "id": "station",
+      "x": 1455,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "PROJECT STATION [E]",
+      "prompt": "How will you present this disaster?",
+      "choices": [
+        "Credit everyone",
+        "Give the USB the credit"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "bro-found",
+      "type": "switch",
+      "title": "Locate Bro.exe",
+      "target": "assign-bro",
+      "after": []
+    },
+    {
+      "id": "topper-found",
+      "type": "switch",
+      "title": "Locate the Topper",
+      "target": "assign-topper",
+      "after": []
+    },
+    {
+      "id": "drive-found",
+      "type": "collect",
+      "title": "Recover the stolen USB drive",
+      "target": "drive",
+      "after": []
+    },
+    {
+      "id": "demo",
+      "type": "dialogue",
+      "title": "Choose how to present the demo",
+      "after": [
+        "bro-found",
+        "topper-found",
+        "drive-found"
+      ]
+    }
+  ],
+  "completion": [
+    "demo"
+  ],
+  "events": [
+    {
+      "id": "bro-ghost",
+      "when": "objective",
+      "target": "bro-found",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "bro"
+        },
+        {
+          "type": "spawn",
+          "target": "bro-spectre"
+        },
+        {
+          "type": "dialogue",
+          "text": "Bro.exe became unavailable in both physical and spiritual form."
+        }
+      ]
+    },
+    {
+      "id": "topper-ghost",
+      "when": "objective",
+      "target": "topper-found",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "topper"
+        },
+        {
+          "type": "spawn",
+          "target": "topper-spectre"
+        },
+        {
+          "type": "dialogue",
+          "text": "The Topper became a ghost. They’re still taking notes."
+        }
+      ]
+    },
+    {
+      "id": "team-credit",
+      "when": "choice",
+      "target": "station-0",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "demo"
+        },
+        {
+          "type": "dialogue",
+          "text": "The ghosts get full credit for attendance."
+        }
+      ]
+    },
+    {
+      "id": "usb-credit",
+      "when": "choice",
+      "target": "station-1",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "demo"
+        },
+        {
+          "type": "flag",
+          "target": "usb-mvp"
+        },
+        {
+          "type": "dialogue",
+          "text": "The USB drive is promoted to project lead."
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "campus",
+  "music": "campus",
+  "seed": 573,
+  "parTime": 70,
+  "rewards": [
+    "group-project-from-hell-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "college-story",
+    "project-lab",
+    "paper-throw"
+  ],
+  "goalCount": 0
+}

@@ -1,0 +1,382 @@
+{
+  "id": "sharma-ji-ka-beta",
+  "title": "Sharma Ji Ka Beta",
+  "description": "Break four comparison loops. Use the switches after each telegraphed attack.",
+  "chapter": "life-exe-has-crashed",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 2710,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2710,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "sharma-ji-ka-beta-merit",
+    "comparison-free"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "life-story",
+    "family-hall"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 2380,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2615,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "enemy",
+      "id": "specter",
+      "x": 2250,
+      "y": 280,
+      "width": 55,
+      "height": 56,
+      "ref": "ghost",
+      "range": 85,
+      "dormant": true
+    },
+    {
+      "kind": "npc",
+      "id": "perfect",
+      "x": 540,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "topper",
+      "dormant": false,
+      "temper": "friendly"
+    },
+    {
+      "kind": "npc",
+      "id": "fitness",
+      "x": 930,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "pt",
+      "dormant": true,
+      "temper": "friendly"
+    },
+    {
+      "kind": "npc",
+      "id": "productive",
+      "x": 1420,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "hod",
+      "dormant": true,
+      "temper": "friendly"
+    },
+    {
+      "kind": "npc",
+      "id": "career",
+      "x": 1940,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "principal",
+      "dormant": true,
+      "temper": "friendly"
+    },
+    {
+      "kind": "switch",
+      "id": "gate-0",
+      "x": 480,
+      "y": 250,
+      "width": 182,
+      "height": 200,
+      "text": "RESET ACADEMIC [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "gate-1",
+      "x": 940,
+      "y": 250,
+      "width": 182,
+      "height": 200,
+      "text": "RESET FITNESS [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "gate-2",
+      "x": 1420,
+      "y": 250,
+      "width": 182,
+      "height": 200,
+      "text": "RESET PRODUCTIVITY [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "gate-3",
+      "x": 2040,
+      "y": 250,
+      "width": 182,
+      "height": 200,
+      "text": "RESET CAREER [E]"
+    },
+    {
+      "kind": "checkpoint",
+      "id": "form-save-0",
+      "x": 570,
+      "y": 312,
+      "width": 45,
+      "height": 58
+    },
+    {
+      "kind": "checkpoint",
+      "id": "form-save-1",
+      "x": 1050,
+      "y": 312,
+      "width": 45,
+      "height": 58
+    },
+    {
+      "kind": "checkpoint",
+      "id": "form-save-2",
+      "x": 1590,
+      "y": 312,
+      "width": 45,
+      "height": 58
+    }
+  ],
+  "events": [
+    {
+      "id": "shape-0",
+      "when": "objective",
+      "target": "form-0",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "perfect"
+        },
+        {
+          "type": "spawn",
+          "target": "fitness"
+        },
+        {
+          "type": "music",
+          "target": "canteen"
+        },
+        {
+          "type": "dialogue",
+          "text": "The comparison has invented another category."
+        },
+        {
+          "type": "checkpoint",
+          "target": "form-save-0"
+        }
+      ]
+    },
+    {
+      "id": "shape-1",
+      "when": "objective",
+      "target": "form-1",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "fitness"
+        },
+        {
+          "type": "spawn",
+          "target": "productive"
+        },
+        {
+          "type": "music",
+          "target": "campus"
+        },
+        {
+          "type": "dialogue",
+          "text": "The comparison has invented another category."
+        },
+        {
+          "type": "checkpoint",
+          "target": "form-save-1"
+        }
+      ]
+    },
+    {
+      "id": "shape-2",
+      "when": "objective",
+      "target": "form-2",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "productive"
+        },
+        {
+          "type": "spawn",
+          "target": "career"
+        },
+        {
+          "type": "music",
+          "target": "canteen"
+        },
+        {
+          "type": "dialogue",
+          "text": "The comparison has invented another category."
+        },
+        {
+          "type": "checkpoint",
+          "target": "form-save-2"
+        }
+      ]
+    },
+    {
+      "id": "shape-3",
+      "when": "objective",
+      "target": "form-3",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "career"
+        },
+        {
+          "type": "spawn",
+          "target": "specter"
+        },
+        {
+          "type": "haunt",
+          "text": "Attendance Ghost: School, college, all of this. One corrupted reality controller. Let’s pull its plug.",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "form-0",
+      "type": "switch",
+      "title": "Break the academic comparison",
+      "target": "gate-0",
+      "after": []
+    },
+    {
+      "id": "form-1",
+      "type": "switch",
+      "title": "Break the fitness comparison",
+      "target": "gate-1",
+      "after": [
+        "form-0"
+      ]
+    },
+    {
+      "id": "form-2",
+      "type": "switch",
+      "title": "Break the productivity comparison",
+      "target": "gate-2",
+      "after": [
+        "form-1"
+      ]
+    },
+    {
+      "id": "form-3",
+      "type": "switch",
+      "title": "Break the career comparison",
+      "target": "gate-3",
+      "after": [
+        "form-2"
+      ]
+    }
+  ],
+  "completion": [
+    "form-3"
+  ],
+  "attendance": {
+    "initial": 75,
+    "thresholds": [
+      75,
+      60,
+      40
+    ],
+    "ghost": "specter",
+    "safe": [
+      "save"
+    ]
+  },
+  "bossPhases": [
+    {
+      "goal": "form-0",
+      "label": "Academic benchmark",
+      "interval": 6200,
+      "warning": 850,
+      "weakness": 4600,
+      "pattern": [
+        {
+          "type": "shock",
+          "x": 455
+        }
+      ]
+    },
+    {
+      "goal": "form-1",
+      "label": "Fitness benchmark",
+      "interval": 6200,
+      "warning": 850,
+      "weakness": 4600,
+      "pattern": [
+        {
+          "type": "shock",
+          "x": 915
+        }
+      ]
+    },
+    {
+      "goal": "form-2",
+      "label": "Productivity benchmark",
+      "interval": 6200,
+      "warning": 850,
+      "weakness": 4600,
+      "pattern": [
+        {
+          "type": "shock",
+          "x": 1395
+        }
+      ]
+    },
+    {
+      "goal": "form-3",
+      "label": "Career benchmark",
+      "interval": 6200,
+      "warning": 850,
+      "weakness": 4600,
+      "pattern": [
+        {
+          "type": "shock",
+          "x": 2015
+        }
+      ]
+    }
+  ]
+}

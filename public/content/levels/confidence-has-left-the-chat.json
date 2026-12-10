@@ -1,0 +1,207 @@
+{
+  "id": "confidence-has-left-the-chat",
+  "title": "Confidence Has Left the Chat",
+  "description": "Answer kindly, then find the runaway confidence near the next stop.",
+  "chapter": "life-exe-has-crashed",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 1950,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1950,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "confidence-has-left-the-chat-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "life-story",
+    "night-street"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1620,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 1855,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "npc",
+      "id": "confidence",
+      "x": 665,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "clone",
+      "dormant": true,
+      "temper": "friendly"
+    },
+    {
+      "kind": "switch",
+      "id": "hello",
+      "x": 420,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "SAY HELLO [E]",
+      "prompt": "Your confidence just sprinted away. What do you say?",
+      "choices": [
+        "Hi. I’m a little nervous.",
+        "Want to help me find that tiny runner?"
+      ]
+    },
+    {
+      "kind": "moving",
+      "id": "awkward-step",
+      "x": 830,
+      "y": 275,
+      "width": 105,
+      "height": 17,
+      "dormant": false
+    },
+    {
+      "kind": "switch",
+      "id": "confidence-found",
+      "x": 1380,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "PICK UP CONFIDENCE [E]"
+    },
+    {
+      "id": "comedy-crush-nearby",
+      "kind": "region",
+      "x": 635,
+      "y": 286,
+      "width": 92,
+      "height": 152
+    }
+  ],
+  "events": [
+    {
+      "id": "reply-0",
+      "when": "choice",
+      "target": "hello-0",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "say-hi"
+        },
+        {
+          "type": "spawn",
+          "target": "confidence"
+        },
+        {
+          "type": "teleport",
+          "target": "confidence",
+          "x": 1340,
+          "y": 300
+        },
+        {
+          "type": "dialogue",
+          "text": "They smile. Your confidence is somehow already two blocks away."
+        }
+      ]
+    },
+    {
+      "id": "reply-1",
+      "when": "choice",
+      "target": "hello-1",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "say-hi"
+        },
+        {
+          "type": "spawn",
+          "target": "confidence"
+        },
+        {
+          "type": "teleport",
+          "target": "confidence",
+          "x": 1340,
+          "y": 300
+        },
+        {
+          "type": "dialogue",
+          "text": "They smile. Your confidence is somehow already two blocks away."
+        }
+      ]
+    },
+    {
+      "id": "recovered",
+      "when": "objective",
+      "target": "recover",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "confidence"
+        },
+        {
+          "type": "dialogue",
+          "text": "Confidence restored. Awkwardness stays as a bonus feature."
+        }
+      ]
+    },
+    {
+      "id": "cue-crush-nearby",
+      "when": "enter",
+      "target": "comedy-crush-nearby",
+      "actions": [
+        {
+          "type": "comedy",
+          "target": "crush-nearby"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "say-hi",
+      "type": "dialogue",
+      "title": "Say something honest",
+      "after": []
+    },
+    {
+      "id": "recover",
+      "type": "switch",
+      "title": "Recover your confidence",
+      "target": "confidence-found",
+      "after": [
+        "say-hi"
+      ]
+    }
+  ],
+  "completion": [
+    "recover"
+  ]
+}

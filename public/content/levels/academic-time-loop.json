@@ -1,0 +1,241 @@
+{
+  "id": "academic-time-loop",
+  "title": "Academic Time Loop",
+  "description": "Read the timetable before the day resets, then use either exit solution.",
+  "chapter": "reality-corrupted",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 2210,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2210,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "academic-time-loop-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "reality-story",
+    "clock-corridor"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1880,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2115,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "switch",
+      "id": "timetable",
+      "x": 438,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "MEMORIZE TIMETABLE [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "reset-clock",
+      "x": 811,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "RING LOOP BELL [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "door",
+      "x": 1470,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "TIMETABLE DOOR [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "shortcut",
+      "x": 1680,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "CANCEL ASSEMBLY [E]"
+    },
+    {
+      "kind": "checkpoint",
+      "id": "loop-save",
+      "x": 535,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "id": "comedy-objective-editor",
+      "kind": "region",
+      "x": 1115,
+      "y": 286,
+      "width": 92,
+      "height": 152
+    }
+  ],
+  "events": [
+    {
+      "id": "remember",
+      "when": "objective",
+      "target": "memory",
+      "actions": [
+        {
+          "type": "flag",
+          "target": "remembered-code"
+        },
+        {
+          "type": "dialogue",
+          "text": "The timetable code stays in your memory after the reset."
+        }
+      ]
+    },
+    {
+      "id": "rewind",
+      "when": "objective",
+      "target": "repeat",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "target": "loop-save"
+        },
+        {
+          "type": "teleport",
+          "target": "player",
+          "x": 160,
+          "y": 300
+        },
+        {
+          "type": "dialogue",
+          "text": "8 AM, again. You still know the timetable. Pick either exit."
+        }
+      ]
+    },
+    {
+      "id": "break-use-code",
+      "when": "objective",
+      "target": "use-code",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "day-ended"
+        },
+        {
+          "type": "dialogue",
+          "text": "School has been cancelled in this timeline only."
+        }
+      ]
+    },
+    {
+      "id": "break-cancel",
+      "when": "objective",
+      "target": "cancel",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "day-ended"
+        },
+        {
+          "type": "dialogue",
+          "text": "School has been cancelled in this timeline only."
+        }
+      ]
+    },
+    {
+      "id": "cue-objective-editor",
+      "when": "enter",
+      "target": "comedy-objective-editor",
+      "actions": [
+        {
+          "type": "comedy",
+          "target": "objective-editor"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "memory",
+      "type": "switch",
+      "title": "Memorize the timetable",
+      "target": "timetable",
+      "after": []
+    },
+    {
+      "id": "repeat",
+      "type": "switch",
+      "title": "Reset the school day",
+      "target": "reset-clock",
+      "after": [
+        "memory"
+      ]
+    },
+    {
+      "id": "use-code",
+      "type": "switch",
+      "title": "Open the timetable door",
+      "target": "door",
+      "after": [
+        "repeat"
+      ],
+      "requiresFlag": "remembered-code",
+      "optional": true
+    },
+    {
+      "id": "cancel",
+      "type": "switch",
+      "title": "Cancel assembly",
+      "target": "shortcut",
+      "after": [
+        "repeat"
+      ],
+      "optional": true
+    },
+    {
+      "id": "day-ended",
+      "type": "sequence",
+      "title": "Break the time loop",
+      "after": [],
+      "anyOf": [
+        "use-code",
+        "cancel"
+      ]
+    }
+  ],
+  "completion": [
+    "day-ended"
+  ]
+}

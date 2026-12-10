@@ -1,0 +1,186 @@
+{
+  "id": "phone-under-desk",
+  "title": "Phone Under the Desk",
+  "description": "Crouch and press E near a desk to hide. Ring a spare phone to distract Professor Teleport.",
+  "theme": "office",
+  "width": 1850,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "school-is-not-normal",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1850,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 1750,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "save",
+      "kind": "checkpoint",
+      "x": 1480,
+      "y": 311,
+      "width": 36,
+      "height": 35
+    },
+    {
+      "id": "cover",
+      "kind": "desk",
+      "x": 408,
+      "y": 283,
+      "width": 112,
+      "height": 19
+    },
+    {
+      "id": "teacher",
+      "kind": "npc",
+      "x": 790,
+      "y": 300,
+      "width": 50,
+      "height": 70,
+      "ref": "professor",
+      "dormant": true
+    },
+    {
+      "id": "lesson",
+      "kind": "region",
+      "x": 320,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "spare",
+      "kind": "switch",
+      "x": 552,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "RING SPARE PHONE [E]"
+    },
+    {
+      "id": "phone",
+      "kind": "switch",
+      "x": 1000,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "PHONE [E]",
+      "prompt": "You have 1% battery. What do you open?",
+      "choices": [
+        "Silent mode",
+        "Autoplay reels"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "distract",
+      "type": "switch",
+      "title": "Ring the spare phone",
+      "target": "spare"
+    },
+    {
+      "id": "silent",
+      "type": "dialogue",
+      "title": "Retrieve the phone and put it on silent",
+      "after": [
+        "distract"
+      ]
+    }
+  ],
+  "completion": [
+    "silent"
+  ],
+  "events": [
+    {
+      "id": "teacher-enters",
+      "when": "enter",
+      "target": "lesson",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "teacher"
+        }
+      ]
+    },
+    {
+      "id": "ringing",
+      "when": "objective",
+      "target": "distract",
+      "actions": [
+        {
+          "type": "stun",
+          "target": "teacher",
+          "value": 18000
+        },
+        {
+          "type": "dialogue",
+          "text": "The professor pauses. A ringtone echoes from the cupboard."
+        }
+      ]
+    },
+    {
+      "id": "quiet",
+      "when": "choice",
+      "target": "phone-0",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "silent"
+        },
+        {
+          "type": "dialogue",
+          "text": "Silent mode. Finally, a sensible decision."
+        }
+      ]
+    },
+    {
+      "id": "reels",
+      "when": "choice",
+      "target": "phone-1",
+      "actions": [
+        {
+          "type": "scare",
+          "text": "Beta, reel dekh ke JEE clear karega?"
+        },
+        {
+          "type": "dialogue",
+          "text": "Professor: Beta, reel dekh ke JEE clear karega? Try silent mode."
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "office",
+  "music": "office",
+  "seed": 143,
+  "parTime": 50,
+  "rewards": [
+    "phone-under-desk-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "school-story",
+    "classroom",
+    "stealth"
+  ],
+  "goalCount": 0
+}

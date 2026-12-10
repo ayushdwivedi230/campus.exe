@@ -1,0 +1,117 @@
+{
+  "campus": {
+    "theme": {
+      "key": "attendance",
+      "root": 57,
+      "bpm": 105,
+      "minor": true
+    },
+    "surface": "tile",
+    "checkpoints": [
+      "save-bro",
+      "save-ghost"
+    ],
+    "lockerScare": [
+      "locker-principal",
+      "locker-player"
+    ],
+    "zones": [
+      {
+        "x": 280,
+        "radius": 550,
+        "sound": "fan"
+      },
+      {
+        "x": 710,
+        "radius": 420,
+        "sound": "crowd",
+        "muffled": true
+      },
+      {
+        "x": 1000,
+        "radius": 360,
+        "sound": "whisper"
+      },
+      {
+        "x": 1890,
+        "radius": 500,
+        "sound": "printer"
+      },
+      {
+        "x": 2700,
+        "radius": 450,
+        "sound": "bell"
+      }
+    ]
+  },
+  "canteen": {
+    "theme": {
+      "key": "canteen",
+      "root": 60,
+      "bpm": 126
+    },
+    "surface": "concrete",
+    "checkpoints": [
+      "save-bro"
+    ],
+    "deskBanter": [
+      "desk-bro",
+      "desk-reply",
+      "desk-narrator"
+    ],
+    "reactions": {
+      "samosa": "samosa-laugh"
+    },
+    "zones": [
+      {
+        "x": 430,
+        "radius": 760,
+        "sound": "crowd"
+      },
+      {
+        "x": 900,
+        "radius": 660,
+        "sound": "utensils"
+      },
+      {
+        "x": 1700,
+        "radius": 740,
+        "sound": "traffic"
+      }
+    ]
+  },
+  "office": {
+    "theme": {
+      "key": "office",
+      "root": 48,
+      "bpm": 81,
+      "minor": true
+    },
+    "surface": "tile",
+    "checkpoints": [
+      "save-principal",
+      "save-ghost"
+    ],
+    "reactions": {
+      "bell": "boss-enter"
+    },
+    "zones": [
+      {
+        "x": 450,
+        "radius": 680,
+        "sound": "fan"
+      },
+      {
+        "x": 1050,
+        "radius": 490,
+        "sound": "typing",
+        "muffled": true
+      },
+      {
+        "x": 2050,
+        "radius": 650,
+        "sound": "bell"
+      }
+    ]
+  }
+}

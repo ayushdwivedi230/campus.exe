@@ -1,0 +1,192 @@
+{
+  "id": "the-scrolling-abyss",
+  "title": "The Scrolling Abyss",
+  "description": "Dismiss two pop-ups to leave the endless feed.",
+  "chapter": "life-exe-has-crashed",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 2200,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2200,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "the-scrolling-abyss-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "life-story",
+    "digital-feed"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1870,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2105,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "npc",
+      "id": "algo",
+      "x": 720,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "swarm",
+      "dormant": false
+    },
+    {
+      "kind": "npc",
+      "id": "ranking",
+      "x": 1190,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "deadline",
+      "dormant": false
+    },
+    {
+      "kind": "moving",
+      "id": "feed-a",
+      "x": 600,
+      "y": 274,
+      "width": 125,
+      "height": 21,
+      "dormant": false
+    },
+    {
+      "kind": "moving",
+      "id": "feed-b",
+      "x": 1450,
+      "y": 282,
+      "width": 125,
+      "height": 19,
+      "dormant": false
+    },
+    {
+      "kind": "switch",
+      "id": "reject",
+      "x": 490,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "MUTE NOTIFICATIONS [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "exit-feed",
+      "x": 1740,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "QUIT FEED [E]"
+    },
+    {
+      "kind": "region",
+      "id": "notif",
+      "x": 1075,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "id": "comedy-brain-loading",
+      "kind": "region",
+      "x": 295,
+      "y": 286,
+      "width": 92,
+      "height": 152
+    }
+  ],
+  "events": [
+    {
+      "id": "whirlpool",
+      "when": "enter",
+      "target": "start",
+      "actions": [
+        {
+          "type": "cinematic",
+          "text": "One more video. You have been here for nineteen fictional years.",
+          "x": 315,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "spam",
+      "when": "enter",
+      "target": "notif",
+      "actions": [
+        {
+          "type": "shock",
+          "x": 1190
+        },
+        {
+          "type": "dialogue",
+          "text": "Notification: Your notification about notifications is ready."
+        }
+      ]
+    },
+    {
+      "id": "cue-brain-loading",
+      "when": "enter",
+      "target": "comedy-brain-loading",
+      "actions": [
+        {
+          "type": "comedy",
+          "target": "brain-loading"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "mute",
+      "type": "switch",
+      "title": "Mute the inbox",
+      "target": "reject",
+      "after": []
+    },
+    {
+      "id": "quit",
+      "type": "switch",
+      "title": "Find the real quit button",
+      "target": "exit-feed",
+      "after": [
+        "mute"
+      ]
+    }
+  ],
+  "completion": [
+    "quit"
+  ]
+}

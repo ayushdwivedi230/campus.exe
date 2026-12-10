@@ -1,0 +1,106 @@
+{
+  "id": "refund-counter",
+  "version": "1.0.0",
+  "chapter": "after-class",
+  "title": "The refund counter",
+  "description": "Ask Bro.exe about your canteen refund at the counter with E.",
+  "difficulty": "easy",
+  "theme": "canteen",
+  "width": 1080,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1080,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 1000,
+      "y": 300,
+      "width": 51,
+      "height": 84
+    },
+    {
+      "id": "save",
+      "kind": "checkpoint",
+      "x": 740,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "bro",
+      "kind": "npc",
+      "x": 450,
+      "y": 300,
+      "width": 40,
+      "height": 70,
+      "ref": "bro"
+    },
+    {
+      "id": "counter",
+      "kind": "switch",
+      "x": 409,
+      "y": 303,
+      "width": 76,
+      "height": 74
+    }
+  ],
+  "events": [
+    {
+      "id": "refund-reply",
+      "when": "interact",
+      "target": "counter",
+      "actions": [
+        {
+          "type": "dialogue",
+          "target": "refund"
+        },
+        {
+          "type": "animate",
+          "text": "surprised"
+        },
+        {
+          "type": "objective",
+          "target": "main",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "main",
+      "type": "dialogue",
+      "title": "Request your refund"
+    }
+  ],
+  "completion": [
+    "main"
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "canteen",
+  "music": "canteen",
+  "parTime": 65,
+  "seed": 42,
+  "rewards": [
+    "merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "dialogue"
+  ],
+  "goalCount": 0
+}

@@ -1,0 +1,251 @@
+{
+  "id": "the-infinite-viva",
+  "title": "The Infinite Viva",
+  "description": "Read the escape instructions, then convince the examiner to end the viva.",
+  "theme": "office",
+  "width": 2240,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "college-is-cursed",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2240,
+    "height": 400
+  },
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 302,
+      "width": 38,
+      "height": 50
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2140,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1890,
+      "y": 312,
+      "width": 36,
+      "height": 40
+    },
+    {
+      "kind": "npc",
+      "id": "examiner",
+      "x": 490,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "professor",
+      "dormant": true
+    },
+    {
+      "kind": "npc",
+      "id": "second-examiner",
+      "x": 840,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "hod",
+      "dormant": true
+    },
+    {
+      "kind": "moving",
+      "id": "question-mark",
+      "x": 1030,
+      "y": 270,
+      "width": 105,
+      "height": 22
+    },
+    {
+      "kind": "switch",
+      "id": "question",
+      "x": 575,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "WHITEBOARD [E]",
+      "prompt": "How many examiners are in the room?",
+      "choices": [
+        "One more than I counted",
+        "I refuse to count"
+      ]
+    },
+    {
+      "kind": "switch",
+      "id": "hint",
+      "x": 1250,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "LOOK BEHIND BOARD [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "exist",
+      "x": 1540,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "FINAL VIVA [E]",
+      "prompt": "Explain why you exist.",
+      "choices": [
+        "For the attendance register",
+        "Because the exit is over there"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "first-answer",
+      "type": "dialogue",
+      "title": "Answer the first whiteboard",
+      "after": []
+    },
+    {
+      "id": "read-hint",
+      "type": "switch",
+      "title": "Read the instructions behind the board",
+      "target": "hint",
+      "after": [
+        "first-answer"
+      ]
+    },
+    {
+      "id": "last-answer",
+      "type": "dialogue",
+      "title": "Answer the final examiner",
+      "after": [
+        "read-hint"
+      ]
+    }
+  ],
+  "completion": [
+    "last-answer"
+  ],
+  "events": [
+    {
+      "id": "late-exam",
+      "when": "timer",
+      "value": 14,
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "examiner"
+        },
+        {
+          "type": "dialogue",
+          "text": "Time’s up. A second copy of the question has filed for tenure."
+        }
+      ]
+    },
+    {
+      "id": "counted",
+      "when": "choice",
+      "target": "question-0",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "first-answer"
+        },
+        {
+          "type": "spawn",
+          "target": "second-examiner"
+        }
+      ]
+    },
+    {
+      "id": "refused",
+      "when": "choice",
+      "target": "question-1",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "first-answer"
+        },
+        {
+          "type": "shock",
+          "x": 700
+        },
+        {
+          "type": "dialogue",
+          "text": "The whiteboard has decided to count you instead."
+        }
+      ]
+    },
+    {
+      "id": "instructions",
+      "when": "objective",
+      "target": "read-hint",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Written behind the board: Exits end exams. Everything else creates a follow-up."
+        }
+      ]
+    },
+    {
+      "id": "wrong-existence",
+      "when": "choice",
+      "target": "exist-0",
+      "actions": [
+        {
+          "type": "shock",
+          "x": 1560
+        },
+        {
+          "type": "dialogue",
+          "text": "Please explain why the register exists. Or pick the other answer."
+        }
+      ]
+    },
+    {
+      "id": "final-answer",
+      "when": "choice",
+      "target": "exist-1",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "last-answer"
+        },
+        {
+          "type": "despawn",
+          "target": "examiner"
+        },
+        {
+          "type": "despawn",
+          "target": "second-examiner"
+        },
+        {
+          "type": "dialogue",
+          "text": "The examiner has marked the exit as a correct answer."
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "office",
+  "music": "office",
+  "seed": 573,
+  "parTime": 70,
+  "rewards": [
+    "the-infinite-viva-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "college-story",
+    "lecture-hall"
+  ],
+  "goalCount": 0
+}

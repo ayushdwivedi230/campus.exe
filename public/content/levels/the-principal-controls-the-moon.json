@@ -1,0 +1,156 @@
+{
+  "id": "the-principal-controls-the-moon",
+  "title": "The Principal Controls the Moon",
+  "description": "Change gravity and jump the lunar rail, then return the bell to Earth.",
+  "chapter": "reality-corrupted",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 2250,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2250,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "the-principal-controls-the-moon-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "reality-story",
+    "moon-corridor"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1920,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2155,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "npc",
+      "id": "principal",
+      "x": 590,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "principal",
+      "dormant": true
+    },
+    {
+      "kind": "switch",
+      "id": "gravity",
+      "x": 426,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "LOW GRAVITY [E]"
+    },
+    {
+      "kind": "wall",
+      "id": "lunar-rail",
+      "x": 910,
+      "y": 291,
+      "width": 36,
+      "height": 100,
+      "dormant": false
+    },
+    {
+      "kind": "switch",
+      "id": "bell",
+      "x": 1370,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "RETURN BELL [E]"
+    }
+  ],
+  "events": [
+    {
+      "id": "moon-rise",
+      "when": "objective",
+      "target": "low-g",
+      "actions": [
+        {
+          "type": "gravity",
+          "value": 0.75
+        },
+        {
+          "type": "spawn",
+          "target": "principal"
+        },
+        {
+          "type": "dialogue",
+          "text": "Principal: I moved the Moon. Assembly still starts at eight."
+        }
+      ]
+    },
+    {
+      "id": "restore",
+      "when": "objective",
+      "target": "bell-down",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "principal"
+        },
+        {
+          "type": "gravity",
+          "value": 1.1
+        },
+        {
+          "type": "shock",
+          "x": 1490
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "low-g",
+      "type": "switch",
+      "title": "Lower lunar gravity",
+      "target": "gravity",
+      "after": []
+    },
+    {
+      "id": "bell-down",
+      "type": "switch",
+      "title": "Return the bell to Earth",
+      "target": "bell",
+      "after": [
+        "low-g"
+      ]
+    }
+  ],
+  "completion": [
+    "bell-down"
+  ]
+}

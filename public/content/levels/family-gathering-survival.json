@@ -1,0 +1,181 @@
+{
+  "id": "family-gathering-survival",
+  "title": "Family Gathering Survival",
+  "description": "Answer the relatives and reach the quiet balcony. Crouch beside a desk and interact to hide.",
+  "chapter": "life-exe-has-crashed",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 2190,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2190,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "family-gathering-survival-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "life-story",
+    "family-hall",
+    "stealth"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1860,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2095,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "npc",
+      "id": "uncle",
+      "x": 800,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "swarm",
+      "dormant": false
+    },
+    {
+      "kind": "npc",
+      "id": "aunt",
+      "x": 1220,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "professor",
+      "dormant": false
+    },
+    {
+      "kind": "desk",
+      "id": "buffet",
+      "x": 1030,
+      "y": 282,
+      "width": 100,
+      "height": 21,
+      "dormant": false
+    },
+    {
+      "kind": "switch",
+      "id": "relatives",
+      "x": 444,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "ANSWER RELATIVES [E]",
+      "prompt": "What do you want to be in five years?",
+      "choices": [
+        "Sitting near the snacks",
+        "Still deciding"
+      ]
+    },
+    {
+      "kind": "region",
+      "id": "balcony",
+      "x": 1875,
+      "y": 310,
+      "width": 210,
+      "height": 140
+    }
+  ],
+  "events": [
+    {
+      "id": "answer-0",
+      "when": "choice",
+      "target": "relatives-0",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "answer"
+        },
+        {
+          "type": "dialogue",
+          "text": "The relatives have converted your answer into several follow-up projectiles."
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "when": "choice",
+      "target": "relatives-1",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "answer"
+        },
+        {
+          "type": "dialogue",
+          "text": "The relatives have converted your answer into several follow-up projectiles."
+        }
+      ]
+    },
+    {
+      "id": "escape",
+      "when": "objective",
+      "target": "fresh-air",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "uncle"
+        },
+        {
+          "type": "despawn",
+          "target": "aunt"
+        },
+        {
+          "type": "dialogue",
+          "text": "The balcony asks zero career questions."
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "answer",
+      "type": "dialogue",
+      "title": "Answer the relatives",
+      "after": []
+    },
+    {
+      "id": "fresh-air",
+      "type": "reach",
+      "title": "Reach the balcony",
+      "target": "balcony",
+      "after": [
+        "answer"
+      ]
+    }
+  ],
+  "completion": [
+    "fresh-air"
+  ]
+}

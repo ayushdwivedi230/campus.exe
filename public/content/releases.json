@@ -1,0 +1,56 @@
+[
+  {
+    "id": "router-detention",
+    "version": "1.0.0",
+    "engine": "1",
+    "description": "An optional bonus route inside the campus Wi-Fi.",
+    "changelog": "Adds Principal Inside the Wi-Fi Router, a two-packet recovery mission with a secret guest network.",
+    "enabled": true,
+    "depends": [],
+    "chapters": [
+      {
+        "id": "router-detention",
+        "title": "Router Detention",
+        "description": "The principal got trapped in the Wi-Fi. Your attendance is buffering.",
+        "thumbnail": "art/field-school.webp",
+        "theme": "campus",
+        "story": {
+          "arc": "The missing Wi-Fi packets"
+        },
+        "unlock": [],
+        "levels": [
+          "principal-inside-the-wi-fi-router"
+        ],
+        "dependencies": [],
+        "version": "1.0.0",
+        "availability": "free",
+        "localization": {},
+        "order": 50,
+        "enabled": true,
+        "track": "router-detention"
+      }
+    ],
+    "levels": [
+      {
+        "id": "principal-inside-the-wi-fi-router",
+        "version": "1.0.0",
+        "chapter": "router-detention"
+      }
+    ],
+    "files": [
+      {
+        "path": "content/packs/router-detention/1-0-0/principal-inside-the-wi-fi-router.json",
+        "sha256": "8206d9f5d9d779b95a2ca13b32a8d9b578508e21f1e00a23a3d747684aae6694"
+      }
+    ],
+    "achievements": [
+      {
+        "id": "router-detention-guest-network",
+        "name": "Guest Wi-Fi Auditor",
+        "hint": "Find the router’s forbidden guest network",
+        "level": "principal-inside-the-wi-fi-router",
+        "event": "secret"
+      }
+    ]
+  }
+]

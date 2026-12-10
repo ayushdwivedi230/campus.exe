@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.campus-data/
+.campus-data-test-*/
+.env
+deploy/postgres.env
+campus-html5.zip
+campus-html5/

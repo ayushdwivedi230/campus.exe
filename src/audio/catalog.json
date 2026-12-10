@@ -1,0 +1,388 @@
+{
+  "voices": {
+    "backbencher": ["Backbencher", 0, -2, "dry"],
+    "ghost": ["Attendance Ghost", -1, -5, "echo"],
+    "bro": ["Bro.exe", 2, 2, "bright"],
+    "principal": ["Principal Supreme", -1, -8, "dark"],
+    "professor": ["Professor Teleport", 0, -4, "dry"],
+    "pt": ["PT Sir", 3, -2, "bright"],
+    "topper": ["The Topper", 2, 3, "bright"],
+    "mom": ["Mom Bot 3000", 1, 0, "robot"],
+    "samosa": ["Samosa Goblin", 3, 7, "bright"],
+    "narrator": ["Narrator", -1, -2, "dry"],
+    "hod": ["HOD", -2, -9, "echo"],
+    "demon": ["Procrastination Demon", -4, -7, "dark"],
+    "overthinking": ["Overthinking Monster", 0, 1, "echo"]
+  },
+  "lines": {
+    "slip-intro": {
+      "role": "backbencher",
+      "subtitle": "That slip counts as attendance. Probably.",
+      "speech": "That slip counts as attendance. Probably.",
+      "chapter": 0
+    },
+    "ghost-warning": {
+      "role": "narrator",
+      "subtitle": "Attendance Ghost! Hide by a locker with Interact.",
+      "speech": "Attendance Ghost! Hide by a locker with Interact.",
+      "chapter": 0
+    },
+    "samosa-intro": {
+      "role": "bro",
+      "subtitle": "Lunch break just became a track event.",
+      "speech": "Lunch break just became a track event.",
+      "chapter": 1
+    },
+    "bell-warning": {
+      "role": "principal",
+      "subtitle": "The bell rewinds time. Strike between rings!",
+      "speech": "The bell rewinds time. Strike between rings!",
+      "chapter": 2
+    },
+    "respawn": {
+      "role": "narrator",
+      "subtitle": "Back on campus. Attendance restored.",
+      "speech": "Back on campus. Attendance restored.",
+      "chapter": null
+    },
+    "hide": {
+      "role": "backbencher",
+      "subtitle": "Hidden. Press Interact to step out.",
+      "speech": "Hidden. Press Interact to step out.",
+      "chapter": null
+    },
+    "unhide": {
+      "role": "backbencher",
+      "subtitle": "Back in the corridor.",
+      "speech": "Back in the corridor.",
+      "chapter": null
+    },
+    "box-place": {
+      "role": "backbencher",
+      "subtitle": "Box placed.",
+      "speech": "Box placed.",
+      "chapter": null
+    },
+    "box-pickup": {
+      "role": "bro",
+      "subtitle": "Box picked up. Interact to place it or use Attack to throw.",
+      "speech": "Box picked up. Interact to place it or use Attack to throw.",
+      "chapter": null
+    },
+    "chai": {
+      "role": "backbencher",
+      "subtitle": "Chai boost! Shield up for 3 seconds.",
+      "speech": "Chai boost! Shield up for 3 seconds.",
+      "chapter": null
+    },
+    "slip-find": {
+      "role": "backbencher",
+      "subtitle": "Attendance slip recovered!",
+      "speech": "Attendance slip recovered!",
+      "chapter": 0
+    },
+    "time-glitch": {
+      "role": "principal",
+      "subtitle": "Time glitch! The bell stole a second.",
+      "speech": "Time glitch! The bell stole a second.",
+      "chapter": 2
+    },
+    "checkpoint": {
+      "role": "narrator",
+      "subtitle": "Checkpoint saved. Chai boost refilled.",
+      "speech": "Checkpoint saved. Chai boost refilled.",
+      "chapter": null
+    },
+    "door-unlock": {
+      "role": "narrator",
+      "subtitle": "Office unlocked. The box has better attendance than you.",
+      "speech": "Office unlocked. The box has better attendance than you.",
+      "chapter": 2
+    },
+    "present": {
+      "role": "ghost",
+      "subtitle": "PRESENT, SIR?!",
+      "speech": "Present, sir!",
+      "chapter": 0
+    },
+    "exit-attendance": {
+      "role": "narrator",
+      "subtitle": "Collect 3 lost slips and reach the exit bell.",
+      "speech": "Collect 3 lost slips and reach the exit bell.",
+      "chapter": 0
+    },
+    "exit-samosa": {
+      "role": "narrator",
+      "subtitle": "Chase the runaway snack and tag it with F.",
+      "speech": "Chase the runaway snack and tag it with F.",
+      "chapter": 1
+    },
+    "exit-bell": {
+      "role": "principal",
+      "subtitle": "Strike the bell three times with F, then exit.",
+      "speech": "Strike the bell three times with F, then exit.",
+      "chapter": 2
+    },
+    "desk-bro": {
+      "role": "bro",
+      "subtitle": "Bhai tu chal, kuch nahi hoga.",
+      "speech": "भाई तू चल, कुछ नहीं होगा।",
+      "local": "Bhai too chull, kutch nuh-hee ho-gah.",
+      "chapter": 1,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "desk-reply": {
+      "role": "backbencher",
+      "subtitle": "Abe, tere ‘kuch nahi hoga’ ke chakkar mein hi mere L lagte hain!",
+      "speech": "अबे, तेरे कुछ नहीं होगा के चक्कर में ही मेरे एल लगते हैं!",
+      "local": "Uh-bay, tayray kutch nuh-hee ho-gah kay chucker main mayray el lug-tay hain!",
+      "chapter": 1,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "desk-narrator": {
+      "role": "narrator",
+      "subtitle": "Aur isi ko kehte hain dosti.",
+      "speech": "और इसी को कहते हैं दोस्ती।",
+      "local": "Aur iss-ee koe kuhtay hain dost-ee.",
+      "chapter": 1,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "save-bro": {
+      "role": "bro",
+      "subtitle": "Bhai, progress ho rahi hai! Ghar pe bataun?",
+      "speech": "भाई, प्रोग्रेस हो रही है! घर पे बताऊँ?",
+      "local": "Bhai, progress ho ruh-hee hai! Ghur pay but-ah-oon?",
+      "chapter": null,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "save-ghost": {
+      "role": "ghost",
+      "subtitle": "Chal, zindagi mein pehli baar kuch achieve kiya.",
+      "speech": "चल, ज़िंदगी में पहली बार कुछ अचीव किया।",
+      "local": "Chull, zindagee main pehlee baar kutch achieve kee-ya.",
+      "chapter": null,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "save-principal": {
+      "role": "principal",
+      "subtitle": "Yeh checkpoint hai, promotion letter nahi.",
+      "speech": "ये चेकपॉइंट है, प्रमोशन लेटर नहीं।",
+      "local": "Yeh checkpoint hai, promotion letter nuh-hee.",
+      "chapter": 2,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "achievement-casualty": {
+      "role": "narrator",
+      "subtitle": "Tutorial mein hi nipat gaya? Legendary.",
+      "speech": "ट्यूटोरियल में ही निपट गया? लेजेंडरी।",
+      "local": "Tutorial main hee niput guh-ya? Legendary.",
+      "chapter": 0,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "achievement-comeback": {
+      "role": "ghost",
+      "subtitle": "Aayein? Tu pass kaise ho gaya?",
+      "speech": "आएँ? तू पास कैसे हो गया?",
+      "local": "Ayein? Too pass kay-say hoe guh-ya?",
+      "chapter": 2,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "ghost-whisper": {
+      "role": "ghost",
+      "subtitle": "Roll number bata, bhai.",
+      "speech": "रोल नंबर बता, भाई।",
+      "local": "Roll number but-ah, bhai.",
+      "chapter": 0,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "samosa-laugh": {
+      "role": "samosa",
+      "subtitle": "Heh heh! Pakad ke dikha!",
+      "speech": "हे हे! पकड़ के दिखा!",
+      "local": "Heh heh! Puckud kay dikha!",
+      "chapter": 1,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "boss-enter": {
+      "role": "principal",
+      "subtitle": "Silence! Aaj main khud bell bajaunga.",
+      "speech": "साइलेंस! आज मैं खुद बेल बजाऊँगा।",
+      "local": "Silence! Aaj main khud bell buh-jaunga.",
+      "chapter": 2,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "idle-roast": {
+      "role": "narrator",
+      "subtitle": "Bhai, AFK hai ya zindagi se resign kar diya?",
+      "speech": "भाई, ए एफ के है या ज़िंदगी से रिज़ाइन कर दिया?",
+      "local": "Bhai, A F K hai ya zindagee say resign kur dee-ya?",
+      "chapter": null,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "locker-principal": {
+      "role": "principal",
+      "subtitle": "ID card kahan hai?!",
+      "speech": "आई डी कार्ड कहाँ है?!",
+      "local": "I D card kuh-haan hai?!",
+      "chapter": 0,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "locker-player": {
+      "role": "backbencher",
+      "subtitle": "Abe, sir?!",
+      "speech": "अबे, सर?!",
+      "local": "Uh-bay, sir?!",
+      "chapter": 0,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "ending-75": {
+      "role": "ghost",
+      "subtitle": "Bhai, finally 75% ho gayi. Tere peeche bhaagte-bhaagte meri khud ki attendance short ho gayi.",
+      "speech": "भाई, फ़ाइनली पचहत्तर परसेंट हो गई। तेरे पीछे भागते भागते मेरी खुद की अटेंडेंस शॉर्ट हो गई।",
+      "local": "Bhai, finally seventy-five percent ho guh-ee. Tayray pee-chay bhaag-tay bhaag-tay may-ree khud kee attendance short ho guh-ee.",
+      "chapter": 2,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "ending-reply": {
+      "role": "backbencher",
+      "subtitle": "Toh ab picha chhodega?",
+      "speech": "तो अब पीछा छोड़ेगा?",
+      "local": "Toe ub pee-cha choh-day-ga?",
+      "chapter": 2,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "ending-bye": {
+      "role": "ghost",
+      "subtitle": "Haan bhai. Ab placement wale bhoot se mil. Best of luck, berozgaar.",
+      "speech": "हाँ भाई। अब प्लेसमेंट वाले भूत से मिल। बेस्ट ऑफ़ लक, बेरोज़गार।",
+      "local": "Haan bhai. Ub placement waalay bhoot say mil. Best of luck, bay-roz-gaar.",
+      "chapter": 2,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "ending-round": {
+      "role": "ghost",
+      "subtitle": "ABEY BSDK, ROUND TWO!",
+      "speech": "अबे बी एस डी के! राउंड टू!",
+      "local": "Uh-bay, bee ess dee kay! Round two!",
+      "chapter": 2,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "ending-round-clean": {
+      "role": "ghost",
+      "subtitle": "ABEY OYE, ROUND TWO!",
+      "speech": "अबे ओए! राउंड टू!",
+      "local": "Uh-bay oh-yay! Round two!",
+      "chapter": 2,
+      "language": "hinglish",
+      "humor": "clean"
+    },
+    "ending-panic": {
+      "role": "backbencher",
+      "subtitle": "ABE TERI MAA KI—",
+      "speech": "अबे तेरी माँ की!",
+      "local": "Uh-bay tay-ree maa kee!",
+      "chapter": 2,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "ending-panic-clean": {
+      "role": "backbencher",
+      "subtitle": "ABE YAAR—",
+      "speech": "अबे यार!",
+      "local": "Uh-bay yaaar!",
+      "chapter": 2,
+      "language": "hinglish",
+      "humor": "clean"
+    },
+    "ending-cancelled": {
+      "role": "narrator",
+      "subtitle": "Academic comeback cancelled.",
+      "speech": "अकैडेमिक कमबैक कैंसल्ड।",
+      "local": "Academic comeback cancelled.",
+      "chapter": 2,
+      "language": "hinglish",
+      "humor": "standard"
+    },
+    "preview-professor": {
+      "role": "professor",
+      "subtitle": "Late again? Amazing. At least your timing is consistent.",
+      "speech": "Late again? Amazing. At least your timing is consistent.",
+      "local": "Late again? Amazing. At least your timing is consistent.",
+      "chapter": null,
+      "language": "en",
+      "humor": "standard"
+    },
+    "preview-pt": {
+      "role": "pt",
+      "subtitle": "Ground ke do round. Double time!",
+      "speech": "Ground kay doh round. Double time!",
+      "local": "Ground kay doh round. Double time!",
+      "chapter": null,
+      "language": "en",
+      "humor": "standard"
+    },
+    "preview-topper": {
+      "role": "topper",
+      "subtitle": "Ninety-nine? Ma'am, where did I lose that mark?",
+      "speech": "Ninety-nine? Ma'am, where did I lose that mark?",
+      "local": "Ninety-nine? Ma'am, where did I lose that mark?",
+      "chapter": null,
+      "language": "en",
+      "humor": "standard"
+    },
+    "preview-mom": {
+      "role": "mom",
+      "subtitle": "Beta, khaana khaya? Answer the phone!",
+      "speech": "Bayta, khaana khaaya? Answer the phone!",
+      "local": "Bayta, khaana khaaya? Answer the phone!",
+      "chapter": null,
+      "language": "en",
+      "humor": "standard"
+    },
+    "preview-hod": {
+      "role": "hod",
+      "subtitle": "Submit form seventeen to request permission for form eighteen.",
+      "speech": "Submit form seventeen to request permission for form eighteen.",
+      "local": "Submit form seventeen to request permission for form eighteen.",
+      "chapter": null,
+      "language": "en",
+      "humor": "standard"
+    },
+    "preview-demon": {
+      "role": "demon",
+      "subtitle": "Kal karenge. Maybe.",
+      "speech": "Kull kurengay. Maybe.",
+      "local": "Kull kurengay. Maybe.",
+      "chapter": null,
+      "language": "en",
+      "humor": "standard"
+    },
+    "preview-overthinking": {
+      "role": "overthinking",
+      "subtitle": "What if they noticed? What if they remembered?",
+      "speech": "What if they noticed? What if they remembered?",
+      "local": "What if they noticed? What if they remembered?",
+      "chapter": null,
+      "language": "en",
+      "humor": "standard"
+    }
+  }
+}

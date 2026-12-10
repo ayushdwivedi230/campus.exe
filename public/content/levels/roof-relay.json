@@ -1,0 +1,101 @@
+{
+  "id": "roof-relay",
+  "version": "1.0.0",
+  "chapter": "after-class",
+  "title": "Rooftop relay",
+  "description": "Jump onto the desks and collect both late passes.",
+  "difficulty": "easy",
+  "theme": "campus",
+  "width": 1080,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1080,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 1000,
+      "y": 300,
+      "width": 51,
+      "height": 84
+    },
+    {
+      "id": "save",
+      "kind": "checkpoint",
+      "x": 740,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "bench",
+      "kind": "desk",
+      "x": 360,
+      "y": 306,
+      "width": 120,
+      "height": 28
+    },
+    {
+      "id": "ledge",
+      "kind": "desk",
+      "x": 570,
+      "y": 260,
+      "width": 124,
+      "height": 20
+    },
+    {
+      "id": "pass-a",
+      "kind": "item",
+      "x": 360,
+      "y": 253,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "pass-b",
+      "kind": "item",
+      "x": 570,
+      "y": 199,
+      "width": 32,
+      "height": 32
+    }
+  ],
+  "events": [],
+  "objectives": [
+    {
+      "id": "main",
+      "type": "collect",
+      "title": "Collect both late passes",
+      "count": 2
+    }
+  ],
+  "completion": [
+    "main"
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "campus",
+  "music": "campus",
+  "parTime": 65,
+  "seed": 42,
+  "rewards": [
+    "merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "platforming"
+  ],
+  "goalCount": 2
+}

@@ -1,0 +1,176 @@
+{
+  "id": "procrastination-dimension",
+  "title": "Procrastination Dimension",
+  "description": "Gather a focus charge and disconnect the fake rest lounge.",
+  "chapter": "life-exe-has-crashed",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 2200,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2200,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "procrastination-dimension-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "life-story",
+    "rest-dimension"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1870,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2105,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "npc",
+      "id": "demon",
+      "x": 780,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "demon",
+      "dormant": false
+    },
+    {
+      "kind": "switch",
+      "id": "focus",
+      "x": 455,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "FOCUS CHARGE [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "nap",
+      "x": 1120,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "FREE FIVE-MINUTE NAP [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "disconnect",
+      "x": 1730,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "DISCONNECT LOUNGE [E]"
+    }
+  ],
+  "events": [
+    {
+      "id": "focus-pickup",
+      "when": "objective",
+      "target": "focus-on",
+      "actions": [
+        {
+          "type": "charge",
+          "value": 92
+        },
+        {
+          "type": "power"
+        },
+        {
+          "type": "collapse",
+          "value": 27000
+        }
+      ]
+    },
+    {
+      "id": "trap",
+      "when": "interact",
+      "target": "nap",
+      "actions": [
+        {
+          "type": "slow",
+          "value": 2500
+        },
+        {
+          "type": "dialogue",
+          "text": "Five minutes later. Year: unknown. Try the other switch."
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "when": "objective",
+      "target": "unplug-rest",
+      "actions": [
+        {
+          "type": "collapse",
+          "value": 0
+        },
+        {
+          "type": "despawn",
+          "target": "demon"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "focus-on",
+      "type": "switch",
+      "title": "Collect the focus charge",
+      "target": "focus",
+      "after": []
+    },
+    {
+      "id": "focus-held",
+      "type": "resource",
+      "title": "Hold at least 60% energy for three seconds",
+      "after": [
+        "focus-on"
+      ],
+      "threshold": 60,
+      "count": 3
+    },
+    {
+      "id": "unplug-rest",
+      "type": "switch",
+      "title": "Disconnect the lounge",
+      "target": "disconnect",
+      "after": [
+        "focus-held"
+      ]
+    }
+  ],
+  "completion": [
+    "unplug-rest"
+  ]
+}

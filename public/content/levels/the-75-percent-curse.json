@@ -1,0 +1,231 @@
+{
+  "id": "the-75-percent-curse",
+  "title": "The 75% Curse",
+  "description": "Open the attendance warning and take two tokens to the common room.",
+  "theme": "office",
+  "width": 1920,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "college-is-cursed",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1920,
+    "height": 400
+  },
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 302,
+      "width": 38,
+      "height": 50
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 1820,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1570,
+      "y": 312,
+      "width": 36,
+      "height": 40
+    },
+    {
+      "kind": "region",
+      "id": "common-room",
+      "x": 1470,
+      "y": 306,
+      "width": 280,
+      "height": 115
+    },
+    {
+      "kind": "enemy",
+      "id": "ghost",
+      "x": 545,
+      "y": 284,
+      "width": 45,
+      "height": 62,
+      "ref": "ghost",
+      "dormant": true,
+      "range": 80
+    },
+    {
+      "kind": "switch",
+      "id": "notification",
+      "x": 355,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "ATTENDANCE WARNING [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "correction",
+      "x": 1480,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "CORRECT THE REGISTER [E]"
+    },
+    {
+      "kind": "desk",
+      "id": "bench",
+      "x": 748,
+      "y": 282,
+      "width": 120,
+      "height": 20
+    },
+    {
+      "kind": "moving",
+      "id": "attendance-platform",
+      "x": 1100,
+      "y": 270,
+      "width": 114,
+      "height": 22
+    },
+    {
+      "kind": "item",
+      "id": "token-a",
+      "x": 620,
+      "y": 283,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "kind": "item",
+      "id": "token-b",
+      "x": 1220,
+      "y": 283,
+      "width": 32,
+      "height": 32
+    }
+  ],
+  "objectives": [
+    {
+      "id": "warning",
+      "type": "switch",
+      "title": "Open the warning",
+      "target": "notification",
+      "after": []
+    },
+    {
+      "id": "tokens",
+      "type": "collect",
+      "title": "Collect two attendance tokens",
+      "after": [
+        "warning"
+      ],
+      "count": 2
+    },
+    {
+      "id": "corrected",
+      "type": "switch",
+      "title": "Correct the register in the common room",
+      "target": "correction",
+      "after": [
+        "tokens"
+      ]
+    }
+  ],
+  "completion": [
+    "corrected"
+  ],
+  "events": [
+    {
+      "id": "emergence",
+      "when": "objective",
+      "target": "warning",
+      "actions": [
+        {
+          "type": "cinematic",
+          "text": "The attendance notification is breathing.",
+          "x": 505,
+          "y": 245
+        },
+        {
+          "type": "spawn",
+          "target": "ghost"
+        },
+        {
+          "type": "haunt",
+          "text": "Attendance Ghost: Bhai, college mein admission liya hai ya guest appearance dene aaya hai?",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "attend-first",
+      "when": "collect",
+      "target": "token-a",
+      "actions": [
+        {
+          "type": "attendance",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "attend-second",
+      "when": "collect",
+      "target": "token-b",
+      "actions": [
+        {
+          "type": "attendance",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "safe-room",
+      "when": "objective",
+      "target": "corrected",
+      "actions": [
+        {
+          "type": "attendance",
+          "value": 8
+        },
+        {
+          "type": "dialogue",
+          "text": "Attendance Ghost: Above 75%. I’ll haunt the vending machine instead."
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "office",
+  "music": "office",
+  "seed": 573,
+  "parTime": 70,
+  "rewards": [
+    "the-75-percent-curse-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "college-story",
+    "lecture-hall"
+  ],
+  "goalCount": 0,
+  "attendance": {
+    "initial": 57.49,
+    "thresholds": [
+      75,
+      60,
+      40
+    ],
+    "ghost": "ghost",
+    "safe": [
+      "common-room",
+      "save"
+    ]
+  }
+}

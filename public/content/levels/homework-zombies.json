@@ -1,0 +1,176 @@
+{
+  "id": "homework-zombies",
+  "title": "Homework Zombies",
+  "description": "Collect both pages. Throw paper with F, then turn on the library fans to escape.",
+  "theme": "campus",
+  "width": 2140,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "school-is-not-normal",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2140,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 2040,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "save",
+      "kind": "checkpoint",
+      "x": 1770,
+      "y": 311,
+      "width": 36,
+      "height": 35
+    },
+    {
+      "id": "zombie-one",
+      "kind": "npc",
+      "x": 560,
+      "y": 300,
+      "width": 50,
+      "height": 70,
+      "ref": "zombie",
+      "dormant": false
+    },
+    {
+      "id": "zombie-two",
+      "kind": "npc",
+      "x": 1080,
+      "y": 300,
+      "width": 50,
+      "height": 70,
+      "ref": "zombie",
+      "dormant": false
+    },
+    {
+      "id": "page-a",
+      "kind": "item",
+      "x": 350,
+      "y": 284,
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "page-b",
+      "kind": "item",
+      "x": 1300,
+      "y": 284,
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "shelf",
+      "kind": "moving",
+      "x": 930,
+      "y": 275,
+      "width": 135,
+      "height": 21
+    },
+    {
+      "id": "fan",
+      "kind": "switch",
+      "x": 1600,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "LIBRARY FANS [E]"
+    },
+    {
+      "id": "loose-page",
+      "kind": "enemy",
+      "x": 1770,
+      "y": 239,
+      "width": 36,
+      "height": 40,
+      "ref": "paper",
+      "dormant": true,
+      "range": 120
+    }
+  ],
+  "objectives": [
+    {
+      "id": "pages",
+      "type": "collect",
+      "title": "Retrieve both homework pages",
+      "count": 2
+    },
+    {
+      "id": "fans",
+      "type": "switch",
+      "title": "Switch on the library fans",
+      "target": "fan",
+      "after": [
+        "pages"
+      ]
+    }
+  ],
+  "completion": [
+    "fans"
+  ],
+  "events": [
+    {
+      "id": "study-haunts",
+      "when": "collect",
+      "target": "page-a",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Narrator: You ran from your studies. Your studies are running after you.",
+          "hindi": "Padhai se bhaag raha tha. Ab padhai tere peeche bhaag rahi hai."
+        }
+      ]
+    },
+    {
+      "id": "paper-storm",
+      "when": "objective",
+      "target": "fans",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "loose-page"
+        },
+        {
+          "type": "chase",
+          "target": "loose-page"
+        },
+        {
+          "type": "dialogue",
+          "text": "The fans worked. The assignment learned to fly."
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "campus",
+  "music": "campus",
+  "seed": 143,
+  "parTime": 50,
+  "rewards": [
+    "homework-zombies-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "school-story",
+    "library",
+    "paper-throw"
+  ],
+  "goalCount": 0
+}

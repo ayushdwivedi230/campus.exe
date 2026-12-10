@@ -1,0 +1,340 @@
+{
+  "id": "late-again",
+  "title": "Late Again",
+  "description": "Silence the cursed alarm, survive attendance, cross the courtyard and make it to class before the bell.",
+  "theme": "campus",
+  "width": 2820,
+  "height": 400,
+  "version": "1.0.1",
+  "chapter": "school-is-not-normal",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2820,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 2700,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "save",
+      "kind": "checkpoint",
+      "x": 2370,
+      "y": 311,
+      "width": 36,
+      "height": 35
+    },
+    {
+      "id": "alarms",
+      "kind": "switch",
+      "x": 205,
+      "y": 291,
+      "width": 148,
+      "height": 132,
+      "text": "ALARM CLOCK [E]"
+    },
+    {
+      "id": "register",
+      "kind": "switch",
+      "x": 515,
+      "y": 296,
+      "width": 133,
+      "height": 116,
+      "text": "ATTENDANCE REGISTER [E]"
+    },
+    {
+      "id": "classroom",
+      "kind": "region",
+      "x": 2620,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "bags",
+      "kind": "moving",
+      "x": 945,
+      "y": 326,
+      "width": 68,
+      "height": 28
+    },
+    {
+      "id": "bro",
+      "kind": "npc",
+      "x": 1300,
+      "y": 300,
+      "width": 50,
+      "height": 70,
+      "ref": "bro",
+      "dormant": false
+    },
+    {
+      "id": "bro-warning",
+      "kind": "switch",
+      "x": 1335,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "BRO.EXE [E]"
+    },
+    {
+      "id": "runaway-desk",
+      "kind": "falling",
+      "x": 1450,
+      "y": 180,
+      "width": 75,
+      "height": 38,
+      "dormant": true
+    },
+    {
+      "id": "fake-gate",
+      "kind": "switch",
+      "x": 1830,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "SUSPICIOUS EXIT [E]"
+    },
+    {
+      "id": "gate-body",
+      "kind": "door",
+      "x": 1830,
+      "y": 288,
+      "width": 60,
+      "height": 100
+    },
+    {
+      "id": "comedy-canon-event",
+      "kind": "region",
+      "x": 1350,
+      "y": 286,
+      "width": 92,
+      "height": 152
+    },
+    {
+      "id": "courtyard",
+      "kind": "region",
+      "x": 1450,
+      "y": 310,
+      "width": 340,
+      "height": 132
+    },
+    {
+      "id": "bell-tower",
+      "kind": "region",
+      "x": 2560,
+      "y": 299,
+      "width": 180,
+      "height": 190
+    },
+    {
+      "id": "courtyard-benches",
+      "kind": "desk",
+      "x": 1640,
+      "y": 317,
+      "width": 118,
+      "height": 26
+    },
+    {
+      "id": "puddle-hop",
+      "kind": "bounce",
+      "x": 1848,
+      "y": 330,
+      "width": 110,
+      "height": 20
+    },
+    {
+      "id": "assembly-stairs",
+      "kind": "desk",
+      "x": 2130,
+      "y": 316,
+      "width": 115,
+      "height": 26
+    },
+    {
+      "id": "speaker-stack",
+      "kind": "box",
+      "x": 2300,
+      "y": 307,
+      "width": 70,
+      "height": 68
+    },
+    {
+      "id": "lunch-dash",
+      "kind": "item",
+      "x": 1975,
+      "y": 248,
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "exit-bell-marker",
+      "kind": "region",
+      "x": 2690,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    }
+  ],
+  "objectives": [
+    {
+      "id": "wake",
+      "type": "switch",
+      "title": "Silence the alarms",
+      "target": "alarms"
+    },
+    {
+      "id": "signed",
+      "type": "switch",
+      "title": "Sign the attendance register",
+      "target": "register",
+      "after": [
+        "wake"
+      ]
+    },
+    {
+      "id": "class",
+      "type": "reach",
+      "title": "Reach the classroom bell",
+      "target": "exit-bell-marker",
+      "after": [
+        "signed"
+      ]
+    }
+  ],
+  "completion": [
+    "class"
+  ],
+  "events": [
+    {
+      "id": "opening",
+      "when": "enter",
+      "target": "start",
+      "actions": [
+        {
+          "type": "cinematic",
+          "text": "7:59 AM. Twelve missed alarms laterâ€¦",
+          "x": 220,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "notice",
+      "when": "interact",
+      "target": "alarms",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Congratulations! Your academic downfall has officially started."
+        }
+      ]
+    },
+    {
+      "id": "curse",
+      "when": "objective",
+      "target": "signed",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Narrator: Bhai, pay attention to the tutorial. It could be your first passing grade.",
+          "hindi": "Bhai, tutorial dhang se kar lena.",
+          "edgy": "Bhai, tutorial dhang se kar lena. Zindagi mein waise bhi kuch dhang se nahi kiya."
+        },
+        {
+          "type": "shock",
+          "x": 630
+        },
+        {
+          "type": "music",
+          "target": "office"
+        }
+      ]
+    },
+    {
+      "id": "oops",
+      "when": "interact",
+      "target": "bro-warning",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Bro.exe: Bhai tu chal, kuch nahi hoga."
+        },
+        {
+          "type": "spawn",
+          "target": "runaway-desk"
+        }
+      ]
+    },
+    {
+      "id": "gate-runs",
+      "when": "interact",
+      "target": "fake-gate",
+      "actions": [
+        {
+          "type": "move",
+          "target": "gate-body",
+          "x": 1515,
+          "y": 251,
+          "text": "scurry"
+        },
+        {
+          "type": "dialogue",
+          "text": "The gate grew legs. It has better attendance than you."
+        }
+      ]
+    },
+    {
+      "id": "late-bell",
+      "when": "timer",
+      "value": 50,
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "The bell rang. You can still make it to class, but your Bell Beater rank is gone."
+        }
+      ]
+    },
+    {
+      "id": "cue-canon-event",
+      "when": "enter",
+      "target": "comedy-canon-event",
+      "actions": [
+        {
+          "type": "comedy",
+          "target": "canon-event"
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "campus",
+  "music": "campus",
+  "seed": 143,
+  "parTime": 74,
+  "rewards": [
+    "late-again-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "school-story",
+    "entrance"
+  ],
+  "goalCount": 0
+}

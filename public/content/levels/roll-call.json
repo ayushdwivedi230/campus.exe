@@ -1,0 +1,218 @@
+{
+  "id": "roll-call",
+  "version": "1.0.0",
+  "chapter": "roll-call",
+  "title": "Attendance anomaly",
+  "description": "Collect 3 lost slips and reach the exit bell.",
+  "difficulty": "easy",
+  "theme": "campus",
+  "width": 2850,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2850,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 2710,
+      "y": 300,
+      "width": 51,
+      "height": 84
+    },
+    {
+      "id": "staff-room",
+      "kind": "checkpoint",
+      "x": 1400,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "kind": "desk",
+      "x": 690,
+      "y": 322,
+      "width": 84,
+      "height": 38,
+      "id": "desk-0"
+    },
+    {
+      "kind": "locker",
+      "x": 925,
+      "y": 300,
+      "width": 42,
+      "height": 82,
+      "id": "locker-1"
+    },
+    {
+      "kind": "chair",
+      "x": 1120,
+      "y": 326,
+      "width": 36,
+      "height": 30,
+      "id": "chair-2"
+    },
+    {
+      "kind": "desk",
+      "x": 1260,
+      "y": 300,
+      "width": 110,
+      "height": 18,
+      "id": "desk-3"
+    },
+    {
+      "kind": "box",
+      "x": 1580,
+      "y": 320,
+      "width": 40,
+      "height": 42,
+      "id": "box-4"
+    },
+    {
+      "kind": "moving",
+      "x": 1930,
+      "y": 280,
+      "width": 105,
+      "height": 16,
+      "id": "moving-5"
+    },
+    {
+      "kind": "bounce",
+      "x": 2240,
+      "y": 333,
+      "width": 70,
+      "height": 16,
+      "id": "bounce-6"
+    },
+    {
+      "id": "slip-0",
+      "kind": "item",
+      "x": 410,
+      "y": 282,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "slip-1",
+      "kind": "item",
+      "x": 1260,
+      "y": 221,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "slip-2",
+      "kind": "item",
+      "x": 2320,
+      "y": 255,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "foe-0",
+      "kind": "enemy",
+      "x": 830,
+      "y": 286,
+      "width": 35,
+      "height": 60,
+      "ref": "ghost",
+      "range": 85
+    },
+    {
+      "id": "foe-1",
+      "kind": "enemy",
+      "x": 1800,
+      "y": 244,
+      "width": 35,
+      "height": 60,
+      "ref": "paper",
+      "range": 130
+    },
+    {
+      "id": "topper",
+      "kind": "npc",
+      "x": 1460,
+      "y": 300,
+      "width": 45,
+      "height": 72,
+      "ref": "topper"
+    },
+    {
+      "id": "zone-0",
+      "kind": "region",
+      "x": 360,
+      "y": 270,
+      "width": 120,
+      "height": 210
+    },
+    {
+      "id": "zone-1",
+      "kind": "region",
+      "x": 790,
+      "y": 270,
+      "width": 120,
+      "height": 210
+    }
+  ],
+  "events": [
+    {
+      "id": "say-0",
+      "when": "enter",
+      "target": "zone-0",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "That slip counts as attendance. Probably."
+        }
+      ]
+    },
+    {
+      "id": "say-1",
+      "when": "enter",
+      "target": "zone-1",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Attendance Ghost! Hide by a locker with Interact."
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "main",
+      "type": "collect",
+      "title": "Recover the attendance slips",
+      "count": 3
+    }
+  ],
+  "completion": [
+    "main"
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "campus",
+  "music": "campus",
+  "parTime": 65,
+  "seed": 42,
+  "rewards": [
+    "merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "platforming"
+  ],
+  "goalCount": 3,
+  "legacy": true
+}

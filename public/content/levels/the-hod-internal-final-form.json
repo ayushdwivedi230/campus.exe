@@ -1,0 +1,354 @@
+{
+  "id": "the-hod-internal-final-form",
+  "title": "The HOD: Internal Final Form",
+  "description": "Avoid stamp waves, disable the moving ledger stations and answer the Ghost’s last call.",
+  "theme": "office",
+  "width": 2720,
+  "height": 400,
+  "version": "1.0.1",
+  "chapter": "college-is-cursed",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2720,
+    "height": 400
+  },
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 302,
+      "width": 38,
+      "height": 50
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2620,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 2370,
+      "y": 312,
+      "width": 36,
+      "height": 40
+    },
+    {
+      "kind": "region",
+      "id": "hall",
+      "x": 340,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "region",
+      "id": "approval-desk",
+      "x": 2210,
+      "y": 309,
+      "width": 170,
+      "height": 100
+    },
+    {
+      "kind": "enemy",
+      "id": "ghost",
+      "x": 2150,
+      "y": 284,
+      "width": 45,
+      "height": 62,
+      "ref": "ghost",
+      "dormant": true,
+      "range": 80
+    },
+    {
+      "kind": "npc",
+      "id": "final-hod",
+      "x": 650,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "hod",
+      "dormant": true,
+      "temper": "hostile"
+    },
+    {
+      "kind": "falling",
+      "id": "stamp",
+      "x": 730,
+      "y": 173,
+      "width": 76,
+      "height": 46,
+      "dormant": true
+    },
+    {
+      "kind": "moving",
+      "id": "ledger-a",
+      "x": 1010,
+      "y": 281,
+      "width": 118,
+      "height": 22,
+      "dormant": true
+    },
+    {
+      "kind": "moving",
+      "id": "ledger-b",
+      "x": 1570,
+      "y": 284,
+      "width": 118,
+      "height": 22,
+      "dormant": true
+    },
+    {
+      "kind": "checkpoint",
+      "id": "phase-two",
+      "x": 915,
+      "y": 312,
+      "width": 42,
+      "height": 43
+    },
+    {
+      "kind": "checkpoint",
+      "id": "phase-three",
+      "x": 1830,
+      "y": 312,
+      "width": 42,
+      "height": 43
+    },
+    {
+      "kind": "switch",
+      "id": "stamp-off",
+      "x": 817,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "STAMP BREAKER [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "switch-a",
+      "x": 1240,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "MARK SHEET [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "switch-b",
+      "x": 1700,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "REGISTER SWITCH [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "final-call",
+      "x": 2210,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "GHOST LINK [E]"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "stamp-phase",
+      "type": "switch",
+      "title": "Phase I · Disable the stamp press",
+      "target": "stamp-off",
+      "after": []
+    },
+    {
+      "id": "ledger-one",
+      "type": "switch",
+      "title": "Phase II · Disable the mark sheet",
+      "target": "switch-a",
+      "after": [
+        "stamp-phase"
+      ]
+    },
+    {
+      "id": "ledger-two",
+      "type": "switch",
+      "title": "Phase II · Disable the register",
+      "target": "switch-b",
+      "after": [
+        "ledger-one"
+      ]
+    },
+    {
+      "id": "final-phase",
+      "type": "switch",
+      "title": "Phase III · Accept the Ghost’s help",
+      "target": "final-call",
+      "after": [
+        "ledger-two"
+      ]
+    }
+  ],
+  "completion": [
+    "final-phase"
+  ],
+  "events": [
+    {
+      "id": "final-form",
+      "when": "enter",
+      "target": "hall",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "final-hod"
+        },
+        {
+          "type": "spawn",
+          "target": "stamp"
+        },
+        {
+          "type": "door",
+          "target": "exit"
+        },
+        {
+          "type": "shock",
+          "x": 638
+        },
+        {
+          "type": "dialogue",
+          "text": "HOD: I grew four extra arms to process all these late submissions."
+        }
+      ]
+    },
+    {
+      "id": "moving-phase",
+      "when": "objective",
+      "target": "stamp-phase",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "stamp"
+        },
+        {
+          "type": "spawn",
+          "target": "ledger-a"
+        },
+        {
+          "type": "spawn",
+          "target": "ledger-b"
+        },
+        {
+          "type": "checkpoint",
+          "target": "phase-two"
+        },
+        {
+          "type": "music",
+          "target": "canteen"
+        },
+        {
+          "type": "shock",
+          "x": 1050
+        },
+        {
+          "type": "dialogue",
+          "text": "HOD: Stand still so I can grade your movement."
+        }
+      ]
+    },
+    {
+      "id": "first-ledger",
+      "when": "objective",
+      "target": "ledger-one",
+      "actions": [
+        {
+          "type": "move",
+          "target": "ledger-a",
+          "x": 1430,
+          "y": 268
+        },
+        {
+          "type": "shock",
+          "x": 1460
+        }
+      ]
+    },
+    {
+      "id": "ghost-phase",
+      "when": "objective",
+      "target": "ledger-two",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "target": "phase-three"
+        },
+        {
+          "type": "attendance",
+          "value": 17
+        },
+        {
+          "type": "spawn",
+          "target": "ghost"
+        },
+        {
+          "type": "haunt",
+          "text": "Attendance Ghost: I’ve moved you to the approved list. Hit the Ghost Link.",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "end-form",
+      "when": "objective",
+      "target": "final-phase",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "final-hod"
+        },
+        {
+          "type": "door",
+          "target": "exit",
+          "value": 0
+        },
+        {
+          "type": "credits",
+          "text": "The HOD’s terminal goes dark. A second terminal answers from beyond campus."
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "office",
+  "music": "office",
+  "seed": 573,
+  "parTime": 70,
+  "rewards": [
+    "the-hod-internal-final-form-merit",
+    "college-chapter-cleared"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "college-story",
+    "hod-arena",
+    "attendance-boss"
+  ],
+  "goalCount": 0,
+  "attendance": {
+    "initial": 62.25,
+    "thresholds": [
+      75,
+      60,
+      40
+    ],
+    "ghost": "ghost",
+    "safe": [
+      "approval-desk",
+      "save"
+    ]
+  }
+}

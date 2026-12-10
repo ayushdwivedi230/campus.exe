@@ -1,0 +1,185 @@
+{
+  "id": "bro-exe-betrayal-arc",
+  "title": "Bro.exe Betrayal Arc",
+  "description": "Follow the machine alarm. Rescue Bro or leave him the emergency code.",
+  "chapter": "reality-corrupted",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 2150,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2150,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "bro-exe-betrayal-arc-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "reality-story",
+    "machine-room"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1820,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2055,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "npc",
+      "id": "bro",
+      "x": 455,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "bro",
+      "dormant": false
+    },
+    {
+      "kind": "switch",
+      "id": "machine",
+      "x": 485,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "CHECK MACHINE [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "response",
+      "x": 1220,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "EMERGENCY TERMINAL [E]",
+      "prompt": "Bro has been stuck since he pressed ENABLE EVERYTHING.",
+      "choices": [
+        "Pull Bro out",
+        "Give Bro the emergency code"
+      ]
+    },
+    {
+      "kind": "falling",
+      "id": "machine-cover",
+      "x": 940,
+      "y": 164,
+      "width": 66,
+      "height": 36,
+      "dormant": true
+    }
+  ],
+  "events": [
+    {
+      "id": "oops",
+      "when": "objective",
+      "target": "diagnose",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "machine-cover"
+        },
+        {
+          "type": "shock",
+          "x": 780
+        },
+        {
+          "type": "dialogue",
+          "text": "Bro.exe: It said enable all. It seemed efficient."
+        }
+      ]
+    },
+    {
+      "id": "help-bro",
+      "when": "choice",
+      "target": "response-0",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "rescue"
+        },
+        {
+          "type": "teleport",
+          "target": "bro",
+          "x": 1700,
+          "y": 300
+        },
+        {
+          "type": "flag",
+          "target": "bro-rescued"
+        },
+        {
+          "type": "dialogue",
+          "text": "Bro promises to read one label next time."
+        }
+      ]
+    },
+    {
+      "id": "give-code",
+      "when": "choice",
+      "target": "response-1",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "rescue"
+        },
+        {
+          "type": "flag",
+          "target": "bro-has-code"
+        },
+        {
+          "type": "dialogue",
+          "text": "Bro: The emergency code was ESCAPE. Fair."
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "diagnose",
+      "type": "switch",
+      "title": "Inspect Bro’s machine",
+      "target": "machine",
+      "after": []
+    },
+    {
+      "id": "rescue",
+      "type": "dialogue",
+      "title": "Decide how Bro will escape",
+      "after": [
+        "diagnose"
+      ]
+    }
+  ],
+  "completion": [
+    "rescue"
+  ]
+}

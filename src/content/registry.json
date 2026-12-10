@@ -1,0 +1,780 @@
+{
+  "version": "1.0.0",
+  "chapters": [
+    {
+      "id": "school-is-not-normal",
+      "title": "School Is Not Normal",
+      "description": "Eight routes through one very long school day.",
+      "thumbnail": "art/campus.png",
+      "theme": "campus",
+      "story": {
+        "arc": "The cursed register"
+      },
+      "unlock": [],
+      "levels": [
+        "late-again",
+        "phone-under-desk",
+        "homework-zombies",
+        "locker-404",
+        "pt-sirs-revenge",
+        "surprise-test",
+        "staff-room-dimension",
+        "principal-supreme"
+      ],
+      "dependencies": [],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {
+        "hi": {
+          "title": "Yeh school normal nahin hai",
+          "description": "School ke ek lambe din ke aath raaste."
+        }
+      },
+      "order": -1,
+      "enabled": true,
+      "track": "school"
+    },
+    {
+      "id": "college-is-cursed",
+      "title": "College Is Cursed",
+      "description": "The college promised freedom. The Attendance Ghost kept the receipts.",
+      "thumbnail": "art/canteen.png",
+      "theme": "campus",
+      "story": {
+        "arc": "The corrupted register"
+      },
+      "unlock": [
+        "school-is-not-normal"
+      ],
+      "levels": [
+        "welcome-to-college",
+        "the-75-percent-curse",
+        "canteen-royale",
+        "assignment-apocalypse",
+        "group-project-from-hell",
+        "the-infinite-viva",
+        "hostel-after-midnight",
+        "the-attendance-portal",
+        "internal-marks-meltdown",
+        "the-hod-internal-final-form"
+      ],
+      "dependencies": [
+        "school-is-not-normal"
+      ],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {
+        "hi": {
+          "title": "College pe shraap hai",
+          "description": "Attendance Ghost ne saara hisaab rakha hai."
+        }
+      },
+      "order": 0,
+      "enabled": true,
+      "track": "college"
+    },
+    {
+      "id": "roll-call",
+      "title": "Academic block",
+      "description": "Collect 3 lost slips and reach the exit bell.",
+      "thumbnail": "art/campus.png",
+      "theme": "campus",
+      "story": {
+        "arc": "Campus anomaly"
+      },
+      "unlock": [],
+      "levels": [
+        "roll-call"
+      ],
+      "dependencies": [],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {
+        "en": {
+          "title": "Attendance anomaly",
+          "description": "Collect 3 lost slips and reach the exit bell."
+        }
+      },
+      "order": 0,
+      "enabled": true,
+      "track": "campaign"
+    },
+    {
+      "id": "lunch-run",
+      "title": "Canteen lane",
+      "description": "Chase the runaway snack and tag it with F.",
+      "thumbnail": "art/canteen.png",
+      "theme": "canteen",
+      "story": {
+        "arc": "Campus anomaly"
+      },
+      "unlock": [
+        "roll-call"
+      ],
+      "levels": [
+        "lunch-run"
+      ],
+      "dependencies": [],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {
+        "en": {
+          "title": "The last samosa",
+          "description": "Chase the runaway snack and tag it with F."
+        }
+      },
+      "order": 1,
+      "enabled": true,
+      "track": "campaign"
+    },
+    {
+      "id": "final-bell",
+      "title": "Principal’s wing",
+      "description": "Strike the bell three times with F, then exit.",
+      "thumbnail": "art/office.png",
+      "theme": "office",
+      "story": {
+        "arc": "Campus anomaly"
+      },
+      "unlock": [
+        "lunch-run"
+      ],
+      "levels": [
+        "final-bell"
+      ],
+      "dependencies": [],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {
+        "en": {
+          "title": "The final bell",
+          "description": "Strike the bell three times with F, then exit."
+        }
+      },
+      "order": 2,
+      "enabled": true,
+      "track": "campaign"
+    },
+    {
+      "id": "after-class",
+      "title": "After class",
+      "description": "Jump onto the desks and collect both late passes.",
+      "thumbnail": "art/campus.png",
+      "theme": "campus",
+      "story": {
+        "arc": "Campus electives"
+      },
+      "unlock": [],
+      "levels": [
+        "roof-relay",
+        "quiet-period",
+        "refund-counter"
+      ],
+      "dependencies": [],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {
+        "en": {
+          "title": "Rooftop relay",
+          "description": "Jump onto the desks and collect both late passes."
+        }
+      },
+      "order": 3,
+      "enabled": true,
+      "track": "electives"
+    },
+    {
+      "id": "life-exe-has-crashed",
+      "title": "Life.exe Has Crashed",
+      "track": "life",
+      "theme": "office",
+      "thumbnail": "art/office.png",
+      "description": "The register follows you home.",
+      "story": {
+        "arc": "The register follows you home."
+      },
+      "unlock": [
+        "college-is-cursed"
+      ],
+      "dependencies": [
+        "college-is-cursed"
+      ],
+      "levels": [
+        "alarm-warfare",
+        "the-one-percent-battery-curse",
+        "the-scrolling-abyss",
+        "confidence-has-left-the-chat",
+        "mom-bot-3000",
+        "family-gathering-survival",
+        "procrastination-dimension",
+        "overthinking-monster",
+        "sharma-ji-ka-beta"
+      ],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {},
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "id": "reality-corrupted",
+      "title": "Reality Corrupted",
+      "track": "reality",
+      "theme": "office",
+      "thumbnail": "art/office.png",
+      "description": "Track the corrupted system to its source.",
+      "story": {
+        "arc": "Track the corrupted system to its source."
+      },
+      "unlock": [
+        "life-exe-has-crashed"
+      ],
+      "dependencies": [
+        "life-exe-has-crashed"
+      ],
+      "levels": [
+        "classroom-inside-a-phone",
+        "the-principal-controls-the-moon",
+        "bro-exe-betrayal-arc",
+        "homework-multiverse",
+        "the-great-canteen-rebellion",
+        "academic-time-loop",
+        "the-ghosts-origin",
+        "the-system"
+      ],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {},
+      "order": 2,
+      "enabled": true
+    },
+    {
+      "id": "placement-apocalypse",
+      "title": "Placement Apocalypse",
+      "track": "future",
+      "theme": "office",
+      "thumbnail": "art/office.png",
+      "description": "",
+      "story": {
+        "arc": ""
+      },
+      "unlock": [],
+      "dependencies": [],
+      "levels": [],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {},
+      "order": 100,
+      "enabled": false
+    },
+    {
+      "id": "hostel-horror",
+      "title": "Hostel Horror",
+      "track": "future",
+      "theme": "office",
+      "thumbnail": "art/office.png",
+      "description": "",
+      "story": {
+        "arc": ""
+      },
+      "unlock": [],
+      "dependencies": [],
+      "levels": [],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {},
+      "order": 101,
+      "enabled": false
+    },
+    {
+      "id": "board-exam-madness",
+      "title": "Board Exam Madness",
+      "track": "future",
+      "theme": "office",
+      "thumbnail": "art/office.png",
+      "description": "",
+      "story": {
+        "arc": ""
+      },
+      "unlock": [],
+      "dependencies": [],
+      "levels": [],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {},
+      "order": 102,
+      "enabled": false
+    },
+    {
+      "id": "internship-exe",
+      "title": "Internship.exe",
+      "track": "future",
+      "theme": "office",
+      "thumbnail": "art/office.png",
+      "description": "",
+      "story": {
+        "arc": ""
+      },
+      "unlock": [],
+      "dependencies": [],
+      "levels": [],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {},
+      "order": 103,
+      "enabled": false
+    },
+    {
+      "id": "indian-wedding-dimension",
+      "title": "Indian Wedding Dimension",
+      "track": "future",
+      "theme": "office",
+      "thumbnail": "art/office.png",
+      "description": "",
+      "story": {
+        "arc": ""
+      },
+      "unlock": [],
+      "dependencies": [],
+      "levels": [],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {},
+      "order": 104,
+      "enabled": false
+    },
+    {
+      "id": "corporate-nightmare",
+      "title": "Corporate Nightmare",
+      "track": "future",
+      "theme": "office",
+      "thumbnail": "art/office.png",
+      "description": "",
+      "story": {
+        "arc": ""
+      },
+      "unlock": [],
+      "dependencies": [],
+      "levels": [],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {},
+      "order": 105,
+      "enabled": false
+    },
+    {
+      "id": "festival-specials",
+      "title": "Festival Specials",
+      "track": "future",
+      "theme": "office",
+      "thumbnail": "art/office.png",
+      "description": "",
+      "story": {
+        "arc": ""
+      },
+      "unlock": [],
+      "dependencies": [],
+      "levels": [],
+      "version": "1.0.0",
+      "availability": "free",
+      "localization": {},
+      "order": 106,
+      "enabled": false
+    }
+  ],
+  "levels": [
+    {
+      "id": "roll-call",
+      "version": "1.0.0",
+      "chapter": "roll-call"
+    },
+    {
+      "id": "lunch-run",
+      "version": "1.0.0",
+      "chapter": "lunch-run"
+    },
+    {
+      "id": "final-bell",
+      "version": "1.0.0",
+      "chapter": "final-bell"
+    },
+    {
+      "id": "roof-relay",
+      "version": "1.0.0",
+      "chapter": "after-class"
+    },
+    {
+      "id": "quiet-period",
+      "version": "1.0.0",
+      "chapter": "after-class"
+    },
+    {
+      "id": "refund-counter",
+      "version": "1.0.0",
+      "chapter": "after-class"
+    },
+    {
+      "id": "late-again",
+      "chapter": "school-is-not-normal",
+      "version": "1.0.1"
+    },
+    {
+      "id": "phone-under-desk",
+      "chapter": "school-is-not-normal",
+      "version": "1.0.0"
+    },
+    {
+      "id": "homework-zombies",
+      "chapter": "school-is-not-normal",
+      "version": "1.0.0"
+    },
+    {
+      "id": "locker-404",
+      "chapter": "school-is-not-normal",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pt-sirs-revenge",
+      "chapter": "school-is-not-normal",
+      "version": "1.0.0"
+    },
+    {
+      "id": "surprise-test",
+      "chapter": "school-is-not-normal",
+      "version": "1.0.0"
+    },
+    {
+      "id": "staff-room-dimension",
+      "chapter": "school-is-not-normal",
+      "version": "1.0.0"
+    },
+    {
+      "id": "principal-supreme",
+      "chapter": "school-is-not-normal",
+      "version": "1.0.0"
+    },
+    {
+      "id": "welcome-to-college",
+      "chapter": "college-is-cursed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "the-75-percent-curse",
+      "chapter": "college-is-cursed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "canteen-royale",
+      "chapter": "college-is-cursed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "assignment-apocalypse",
+      "chapter": "college-is-cursed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "group-project-from-hell",
+      "chapter": "college-is-cursed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "the-infinite-viva",
+      "chapter": "college-is-cursed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "hostel-after-midnight",
+      "chapter": "college-is-cursed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "the-attendance-portal",
+      "chapter": "college-is-cursed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "internal-marks-meltdown",
+      "chapter": "college-is-cursed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "the-hod-internal-final-form",
+      "chapter": "college-is-cursed",
+      "version": "1.0.1"
+    },
+    {
+      "id": "alarm-warfare",
+      "chapter": "life-exe-has-crashed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "the-one-percent-battery-curse",
+      "chapter": "life-exe-has-crashed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "the-scrolling-abyss",
+      "chapter": "life-exe-has-crashed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "confidence-has-left-the-chat",
+      "chapter": "life-exe-has-crashed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "mom-bot-3000",
+      "chapter": "life-exe-has-crashed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "family-gathering-survival",
+      "chapter": "life-exe-has-crashed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "procrastination-dimension",
+      "chapter": "life-exe-has-crashed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "overthinking-monster",
+      "chapter": "life-exe-has-crashed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "sharma-ji-ka-beta",
+      "chapter": "life-exe-has-crashed",
+      "version": "1.0.0"
+    },
+    {
+      "id": "classroom-inside-a-phone",
+      "chapter": "reality-corrupted",
+      "version": "1.0.0"
+    },
+    {
+      "id": "the-principal-controls-the-moon",
+      "chapter": "reality-corrupted",
+      "version": "1.0.0"
+    },
+    {
+      "id": "bro-exe-betrayal-arc",
+      "chapter": "reality-corrupted",
+      "version": "1.0.0"
+    },
+    {
+      "id": "homework-multiverse",
+      "chapter": "reality-corrupted",
+      "version": "1.0.0"
+    },
+    {
+      "id": "the-great-canteen-rebellion",
+      "chapter": "reality-corrupted",
+      "version": "1.0.0"
+    },
+    {
+      "id": "academic-time-loop",
+      "chapter": "reality-corrupted",
+      "version": "1.0.0"
+    },
+    {
+      "id": "the-ghosts-origin",
+      "chapter": "reality-corrupted",
+      "version": "1.0.0"
+    },
+    {
+      "id": "the-system",
+      "chapter": "reality-corrupted",
+      "version": "1.0.0"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "backbencher",
+      "version": "1.0.0"
+    },
+    {
+      "id": "ghost",
+      "version": "1.0.0"
+    },
+    {
+      "id": "professor",
+      "version": "1.0.0"
+    },
+    {
+      "id": "principal",
+      "version": "1.0.0"
+    },
+    {
+      "id": "bro",
+      "version": "1.0.0"
+    },
+    {
+      "id": "topper",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pt",
+      "version": "1.0.0"
+    },
+    {
+      "id": "samosa",
+      "version": "1.0.0"
+    },
+    {
+      "id": "mom",
+      "version": "1.0.0"
+    },
+    {
+      "id": "zombie",
+      "version": "1.0.0"
+    },
+    {
+      "id": "swarm",
+      "version": "1.0.0"
+    },
+    {
+      "id": "demon",
+      "version": "1.0.0"
+    },
+    {
+      "id": "clone",
+      "version": "1.0.0"
+    },
+    {
+      "id": "paper",
+      "version": "1.0.0"
+    },
+    {
+      "id": "hod",
+      "version": "1.0.0"
+    },
+    {
+      "id": "deadline",
+      "version": "1.0.0"
+    }
+  ],
+  "objects": [
+    {
+      "id": "spawn",
+      "version": "1.0.0"
+    },
+    {
+      "id": "exit",
+      "version": "1.0.0"
+    },
+    {
+      "id": "checkpoint",
+      "version": "1.0.0"
+    },
+    {
+      "id": "item",
+      "version": "1.0.0"
+    },
+    {
+      "id": "region",
+      "version": "1.0.0"
+    },
+    {
+      "id": "desk",
+      "version": "1.0.0"
+    },
+    {
+      "id": "chair",
+      "version": "1.0.0"
+    },
+    {
+      "id": "box",
+      "version": "1.0.0"
+    },
+    {
+      "id": "locker",
+      "version": "1.0.0"
+    },
+    {
+      "id": "door",
+      "version": "1.0.0"
+    },
+    {
+      "id": "moving",
+      "version": "1.0.0"
+    },
+    {
+      "id": "breakable",
+      "version": "1.0.0"
+    },
+    {
+      "id": "falling",
+      "version": "1.0.0"
+    },
+    {
+      "id": "bounce",
+      "version": "1.0.0"
+    },
+    {
+      "id": "wall",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tile",
+      "version": "1.0.0"
+    },
+    {
+      "id": "switch",
+      "version": "1.0.0"
+    },
+    {
+      "id": "secret",
+      "version": "1.0.0"
+    }
+  ],
+  "bosses": [
+    {
+      "id": "bell",
+      "version": "1.0.0"
+    }
+  ],
+  "dialoguePacks": [
+    {
+      "id": "campus-lines",
+      "version": "1.0.0",
+      "lines": {
+        "refund": "Bro.exe: Your refund is approved. Processing time? Four academic years."
+      }
+    }
+  ],
+  "eventPacks": [
+    {
+      "id": "standard",
+      "version": "1.0.0",
+      "events": []
+    }
+  ],
+  "assetBundles": [
+    {
+      "id": "campus",
+      "version": "1.0.0",
+      "background": "campus",
+      "assets": [
+        "art/campus.png"
+      ]
+    },
+    {
+      "id": "canteen",
+      "version": "1.0.0",
+      "background": "canteen",
+      "assets": [
+        "art/canteen.png"
+      ]
+    },
+    {
+      "id": "office",
+      "version": "1.0.0",
+      "background": "office",
+      "assets": [
+        "art/office.png"
+      ]
+    }
+  ]
+}

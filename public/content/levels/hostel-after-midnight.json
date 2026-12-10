@@ -1,0 +1,249 @@
+{
+  "id": "hostel-after-midnight",
+  "title": "Hostel After Midnight",
+  "description": "Wake the roommate, unplug the kettle and survive the corridor.",
+  "theme": "office",
+  "width": 2180,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "college-is-cursed",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2180,
+    "height": 400
+  },
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 302,
+      "width": 38,
+      "height": 50
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2080,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1830,
+      "y": 312,
+      "width": 36,
+      "height": 40
+    },
+    {
+      "kind": "region",
+      "id": "lounge",
+      "x": 1740,
+      "y": 306,
+      "width": 205,
+      "height": 115
+    },
+    {
+      "kind": "enemy",
+      "id": "ghost",
+      "x": 1250,
+      "y": 284,
+      "width": 45,
+      "height": 62,
+      "ref": "ghost",
+      "dormant": true,
+      "range": 80
+    },
+    {
+      "kind": "npc",
+      "id": "roommate",
+      "x": 390,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "bro",
+      "dormant": false
+    },
+    {
+      "kind": "npc",
+      "id": "demon",
+      "x": 920,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "demon",
+      "dormant": true
+    },
+    {
+      "kind": "switch",
+      "id": "roommate-door",
+      "x": 400,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "ROOMMATE [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "kettle",
+      "x": 748,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "UNPLUG KETTLE [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "locker",
+      "x": 1200,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "CHECK LOCKER [E]"
+    },
+    {
+      "kind": "moving",
+      "id": "bed",
+      "x": 1110,
+      "y": 318,
+      "width": 100,
+      "height": 37
+    },
+    {
+      "kind": "falling",
+      "id": "mug",
+      "x": 1410,
+      "y": 168,
+      "width": 49,
+      "height": 30
+    }
+  ],
+  "objectives": [
+    {
+      "id": "wake-up",
+      "type": "switch",
+      "title": "Ask the roommate about the noise",
+      "target": "roommate-door",
+      "after": []
+    },
+    {
+      "id": "unplug",
+      "type": "switch",
+      "title": "Unplug the cursed kettle",
+      "target": "kettle",
+      "after": [
+        "wake-up"
+      ]
+    },
+    {
+      "id": "safe-lounge",
+      "type": "reach",
+      "title": "Reach the quiet lounge",
+      "target": "lounge",
+      "after": [
+        "unplug"
+      ]
+    }
+  ],
+  "completion": [
+    "safe-lounge"
+  ],
+  "events": [
+    {
+      "id": "roommate-line",
+      "when": "objective",
+      "target": "wake-up",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Roommate: I set an alarm for midnight. The kettle took it personally."
+        }
+      ]
+    },
+    {
+      "id": "boiling",
+      "when": "objective",
+      "target": "unplug",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "demon"
+        },
+        {
+          "type": "scare",
+          "text": "THE KETTLE HAS JOINED THE GROUP CHAT"
+        },
+        {
+          "type": "dialogue",
+          "text": "The kettle has logged off. Its procrastination demon has not."
+        }
+      ]
+    },
+    {
+      "id": "locker-surprise",
+      "when": "interact",
+      "target": "locker",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "ghost"
+        },
+        {
+          "type": "haunt",
+          "value": 1
+        },
+        {
+          "type": "attendance",
+          "value": -5
+        }
+      ]
+    },
+    {
+      "id": "lounge-rest",
+      "when": "objective",
+      "target": "safe-lounge",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "demon"
+        },
+        {
+          "type": "attendance",
+          "value": 9
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "office",
+  "music": "office",
+  "seed": 573,
+  "parTime": 70,
+  "rewards": [
+    "hostel-after-midnight-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "college-story",
+    "hostel"
+  ],
+  "goalCount": 0,
+  "attendance": {
+    "initial": 49.5,
+    "thresholds": [
+      75,
+      60,
+      40
+    ],
+    "ghost": "ghost",
+    "safe": [
+      "lounge",
+      "save"
+    ]
+  }
+}

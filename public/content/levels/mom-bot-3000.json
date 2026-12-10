@@ -1,0 +1,183 @@
+{
+  "id": "mom-bot-3000",
+  "title": "Mom Bot 3000",
+  "description": "Find the charger and clear the phone's scheduled reminders.",
+  "chapter": "life-exe-has-crashed",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 1990,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1990,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "mom-bot-3000-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "life-story",
+    "bedroom"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1660,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 1895,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "npc",
+      "id": "mom",
+      "x": 710,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "mom",
+      "dormant": true
+    },
+    {
+      "kind": "switch",
+      "id": "phone",
+      "x": 417,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "ANSWER PHONE [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "cable",
+      "x": 1090,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "CONNECT CABLE [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "dismiss",
+      "x": 1510,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "SNOOZE ALL [E]"
+    }
+  ],
+  "events": [
+    {
+      "id": "reminders",
+      "when": "timer",
+      "value": 16,
+      "actions": [
+        {
+          "type": "shock",
+          "x": 950
+        },
+        {
+          "type": "dialogue",
+          "text": "Phone reminder: REPLY TO THE FIRST REMINDER."
+        }
+      ]
+    },
+    {
+      "id": "mom-enters",
+      "when": "objective",
+      "target": "call",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "mom"
+        },
+        {
+          "type": "slow",
+          "value": 1800
+        },
+        {
+          "type": "dialogue",
+          "text": "Mom Bot: Your screen time is excessive. Here are eight notifications about it."
+        }
+      ]
+    },
+    {
+      "id": "fix-phone",
+      "when": "objective",
+      "target": "repair",
+      "actions": [
+        {
+          "type": "charge",
+          "value": 75
+        }
+      ]
+    },
+    {
+      "id": "quiet-phone",
+      "when": "objective",
+      "target": "snooze",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "mom"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "call",
+      "type": "switch",
+      "title": "Answer Mom Bot",
+      "target": "phone",
+      "after": []
+    },
+    {
+      "id": "repair",
+      "type": "switch",
+      "title": "Fix the charging cable",
+      "target": "cable",
+      "after": [
+        "call"
+      ]
+    },
+    {
+      "id": "snooze",
+      "type": "switch",
+      "title": "Snooze the reminders",
+      "target": "dismiss",
+      "after": [
+        "repair"
+      ]
+    }
+  ],
+  "completion": [
+    "snooze"
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "id": "assignment-apocalypse",
+  "title": "Assignment Apocalypse",
+  "description": "Take three fragments to the submission portal. F folds a paper projectile.",
+  "theme": "campus",
+  "width": 2230,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "college-is-cursed",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2230,
+    "height": 400
+  },
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 302,
+      "width": 38,
+      "height": 50
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2130,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1880,
+      "y": 312,
+      "width": 36,
+      "height": 40
+    },
+    {
+      "kind": "npc",
+      "id": "bro",
+      "x": 343,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "bro",
+      "dormant": false
+    },
+    {
+      "kind": "switch",
+      "id": "print",
+      "x": 420,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "START PRINT JOB [E]"
+    },
+    {
+      "kind": "npc",
+      "id": "swarm",
+      "x": 815,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "swarm",
+      "dormant": true
+    },
+    {
+      "kind": "npc",
+      "id": "deadline",
+      "x": 1280,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "deadline",
+      "dormant": false
+    },
+    {
+      "kind": "enemy",
+      "id": "pdf",
+      "x": 1470,
+      "y": 248,
+      "width": 45,
+      "height": 62,
+      "ref": "paper",
+      "dormant": false,
+      "range": 80
+    },
+    {
+      "kind": "falling",
+      "id": "ream",
+      "x": 1000,
+      "y": 160,
+      "width": 62,
+      "height": 36
+    },
+    {
+      "kind": "item",
+      "id": "frag-a",
+      "x": 599,
+      "y": 283,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "kind": "item",
+      "id": "frag-b",
+      "x": 1160,
+      "y": 283,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "kind": "item",
+      "id": "frag-c",
+      "x": 1620,
+      "y": 283,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "kind": "switch",
+      "id": "submit",
+      "x": 1850,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "SUBMIT PDF [E]"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "print-start",
+      "type": "switch",
+      "title": "Start the print job",
+      "target": "print",
+      "after": []
+    },
+    {
+      "id": "fragments",
+      "type": "collect",
+      "title": "Retrieve three assignment fragments",
+      "after": [
+        "print-start"
+      ],
+      "count": 3
+    },
+    {
+      "id": "upload",
+      "type": "switch",
+      "title": "Submit the combined PDF",
+      "target": "submit",
+      "after": [
+        "fragments"
+      ]
+    }
+  ],
+  "completion": [
+    "upload"
+  ],
+  "events": [
+    {
+      "id": "request",
+      "when": "enter",
+      "target": "start",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Bro.exe: Bhai bas naam daal de, baaki main dekh lunga."
+        }
+      ]
+    },
+    {
+      "id": "no-help",
+      "when": "objective",
+      "target": "print-start",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Bro.exe: Bhai bas naam daal de, baaki main dekh lunga."
+        },
+        {
+          "type": "despawn",
+          "target": "bro"
+        },
+        {
+          "type": "spawn",
+          "target": "swarm"
+        }
+      ]
+    },
+    {
+      "id": "submission",
+      "when": "objective",
+      "target": "upload",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "swarm"
+        },
+        {
+          "type": "dialogue",
+          "text": "Submitted. The printer is now enrolled in your course."
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "campus",
+  "music": "campus",
+  "seed": 573,
+  "parTime": 70,
+  "rewards": [
+    "assignment-apocalypse-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "college-story",
+    "print-lab",
+    "paper-throw"
+  ],
+  "goalCount": 0
+}

@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "assets": {
+    "slip-intro": {
+      "file": "audio/voice/slip-intro.mp3",
+      "role": "backbencher",
+      "hash": "6c0cadf7a7a45ea9dd7b4edcb3c4216ff431bc9d16c4ca723526d3c04f079acf",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "ghost-warning": {
+      "file": "audio/voice/ghost-warning.mp3",
+      "role": "narrator",
+      "hash": "e7aa274ec756f412546d78123d56e229ef0a605d1a5b572d6862244e5b130099",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "samosa-intro": {
+      "file": "audio/voice/samosa-intro.mp3",
+      "role": "bro",
+      "hash": "54b4a68338fe94214c486856ac8d55aaa4975e52d3ccd24dcbdddd00cad9d1e3",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "bell-warning": {
+      "file": "audio/voice/bell-warning.mp3",
+      "role": "principal",
+      "hash": "0950404743a8d2ffd0e94891b111322e1e0eaa22c027b2363eb99a3abe9ffecb",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "respawn": {
+      "file": "audio/voice/respawn.mp3",
+      "role": "narrator",
+      "hash": "8c23801cfae07d46af4cc3d963aa02517f0a353c7874ebe5c6bece61b38efc3a",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "hide": {
+      "file": "audio/voice/hide.mp3",
+      "role": "backbencher",
+      "hash": "79ce4eda155ff16d5f5b54aa6e6d3eae43924b26a94e063397db345c5cd9731e",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "unhide": {
+      "file": "audio/voice/unhide.mp3",
+      "role": "backbencher",
+      "hash": "38a5fbc37e81cd567997ad6e017f1a7d893a068f0ee6ca44f6f94be81d698f2a",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "box-place": {
+      "file": "audio/voice/box-place.mp3",
+      "role": "backbencher",
+      "hash": "d635035f728ac480f7969c57b0de4c63d7e1c6baafc50a8fdaa3046250704e6c",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "box-pickup": {
+      "file": "audio/voice/box-pickup.mp3",
+      "role": "bro",
+      "hash": "aa3704e2ebdb5032458bb02728447063ddcdcc3e328576a0caf3598b6b714b48",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "chai": {
+      "file": "audio/voice/chai.mp3",
+      "role": "backbencher",
+      "hash": "a5966a0f3e2db02048accca5b9c7dd5c575b34e9e2707766ba2d52ddcc575747",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "slip-find": {
+      "file": "audio/voice/slip-find.mp3",
+      "role": "backbencher",
+      "hash": "787c11123282747a3718f75382ee173e098df6e93ad0e0a487ff39d584bf96d0",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "time-glitch": {
+      "file": "audio/voice/time-glitch.mp3",
+      "role": "principal",
+      "hash": "04f77b4eb5df0d262024dc9dfd7c7c8dfd50e024c91f0593492a685e494851a4",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "checkpoint": {
+      "file": "audio/voice/checkpoint.mp3",
+      "role": "narrator",
+      "hash": "841670cdc4b348b84b6bc7eba3d3b83883d5a6494ed77771c202cf5a155f0738",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "door-unlock": {
+      "file": "audio/voice/door-unlock.mp3",
+      "role": "narrator",
+      "hash": "6e3fd377c0a11b059dfc44d37252e5b807e3cdaffe35d9ca45844b1892d974a5",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "present": {
+      "file": "audio/voice/present.mp3",
+      "role": "ghost",
+      "hash": "eee0b571fde12e1388a8f7117465772de24b513f2a2bc91a157e84e939f6e6d7",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "exit-attendance": {
+      "file": "audio/voice/exit-attendance.mp3",
+      "role": "narrator",
+      "hash": "43afe107f062afad8388a32a12e623eee9bf31e9ad1d2518134c9123817818ec",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "exit-samosa": {
+      "file": "audio/voice/exit-samosa.mp3",
+      "role": "narrator",
+      "hash": "f675c8c6e7529f032f147777b7377b6ba4186340769936208530d5fe73afc0c4",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "exit-bell": {
+      "file": "audio/voice/exit-bell.mp3",
+      "role": "principal",
+      "hash": "27c3f06bbfbfd93d1e3794570874677e683ad5849bc9ec28d19db97b922bcb9b",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "desk-bro": {
+      "file": "audio/voice/desk-bro.mp3",
+      "role": "bro",
+      "hash": "f3584b87320927449b313f3869b74cb36ff8638550836dff05991d08315c092c",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "desk-reply": {
+      "file": "audio/voice/desk-reply.mp3",
+      "role": "backbencher",
+      "hash": "10011dc70e4465d75a4cf2efcd6463d254264ee2af449b0a298c6ef11028ae03",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "desk-narrator": {
+      "file": "audio/voice/desk-narrator.mp3",
+      "role": "narrator",
+      "hash": "3b1478fd30e1d803b32d2760ce22fbe27ff695077a1bef9a6df20b82ae987cbf",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "save-bro": {
+      "file": "audio/voice/save-bro.mp3",
+      "role": "bro",
+      "hash": "e4bbe1a858ad01086ddf525543fd48cd6023d85855dafd58878c9c6d9492bf50",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "save-ghost": {
+      "file": "audio/voice/save-ghost.mp3",
+      "role": "ghost",
+      "hash": "3ebbf4d42fe0d071ac520075bd0dca8ce1393d2a42ba341c734d9f9334b58472",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "save-principal": {
+      "file": "audio/voice/save-principal.mp3",
+      "role": "principal",
+      "hash": "f5068590b1addf963c839ff314832cd496841363668e15d330c2c8ab01f5fd81",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "achievement-casualty": {
+      "file": "audio/voice/achievement-casualty.mp3",
+      "role": "narrator",
+      "hash": "c4fed15d7d121cc22e5affb2896bed3b302f094bb606efd5169644ea32c835c9",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "achievement-comeback": {
+      "file": "audio/voice/achievement-comeback.mp3",
+      "role": "ghost",
+      "hash": "5af4cf05ce1bff221add080d31051273b0fec22d3ae1d15280352ac9dc465043",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "ghost-whisper": {
+      "file": "audio/voice/ghost-whisper.mp3",
+      "role": "ghost",
+      "hash": "bef38ef81adf57a93226a8a3cc289122b4b6fb182b771e7c1fbd191d557434fe",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "samosa-laugh": {
+      "file": "audio/voice/samosa-laugh.mp3",
+      "role": "samosa",
+      "hash": "4c0ce3269d8402e365ca58550504c25ccccfc3334e4203b0bacd0d548e916bca",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "boss-enter": {
+      "file": "audio/voice/boss-enter.mp3",
+      "role": "principal",
+      "hash": "427ff9820b2095d1545bbb541a75d4a43951801214e948d859be484fafe5ce0c",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "idle-roast": {
+      "file": "audio/voice/idle-roast.mp3",
+      "role": "narrator",
+      "hash": "4dfc208647aa69236231d86ee8528202e487b011c4033b1451cb7b1a268107f4",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "locker-principal": {
+      "file": "audio/voice/locker-principal.mp3",
+      "role": "principal",
+      "hash": "bc00bc7a54a93b7af8b1c246725b1856cb594b231da38c08fcdcb904b79b72cf",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "locker-player": {
+      "file": "audio/voice/locker-player.mp3",
+      "role": "backbencher",
+      "hash": "3f43e46e7219453ba13f61aa44ee0c0e4590dae24c7ecf15ec855a8a7c993881",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "ending-75": {
+      "file": "audio/voice/ending-75.mp3",
+      "role": "ghost",
+      "hash": "806a647669c784597edb6511e1b987431bee9ded6c0cd55536a9645c7608332c",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "ending-reply": {
+      "file": "audio/voice/ending-reply.mp3",
+      "role": "backbencher",
+      "hash": "b6a639d31c2d5ed536b37ceb574504c0946215d73807f20f2bedb78cc0a7a9d3",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "ending-bye": {
+      "file": "audio/voice/ending-bye.mp3",
+      "role": "ghost",
+      "hash": "775ffbd8124d8653f16797c84f911f3ce2d54409618487361f8fa9dca8e34844",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "ending-round": {
+      "file": "audio/voice/ending-round.mp3",
+      "role": "ghost",
+      "hash": "e5d6574cc535cd07c166bc4f348ee624fe0ca79d5db06c13a0fe574c58db1d08",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "ending-round-clean": {
+      "file": "audio/voice/ending-round-clean.mp3",
+      "role": "ghost",
+      "hash": "cb254eaa3346bb441a07b9a205c3102d5842ee8468141117eeb9740d5d721b5f",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "ending-panic": {
+      "file": "audio/voice/ending-panic.mp3",
+      "role": "backbencher",
+      "hash": "0ba8ededbc843900fa801b362325655f3efcd9847cb7ae8cd66c680ac03b6c5d",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "ending-panic-clean": {
+      "file": "audio/voice/ending-panic-clean.mp3",
+      "role": "backbencher",
+      "hash": "7a28e5d0a6e4901878f4f4ae975d59ae02f669e792555d27886ef490a8e06bed",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "ending-cancelled": {
+      "file": "audio/voice/ending-cancelled.mp3",
+      "role": "narrator",
+      "hash": "3008d262db29c9ca0a6070e2a3fbd3b2b530d8eacf906ee70a5c3cb7f9387edd",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "preview-professor": {
+      "file": "audio/voice/preview-professor.mp3",
+      "role": "professor",
+      "hash": "1ac681ed1ce7d73e1d64dc3068bafaf85c5581bd54e571ad232e2a7c757e7e08",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "preview-pt": {
+      "file": "audio/voice/preview-pt.mp3",
+      "role": "pt",
+      "hash": "9e20b758ad5eb427cc4ddcbcd530c888fcc3d30676bf91f773766feeabfcad54",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "preview-topper": {
+      "file": "audio/voice/preview-topper.mp3",
+      "role": "topper",
+      "hash": "f51da4f9381777cfcd10df513816b2af066c65f98d9a3857e33701494b8c64fd",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "preview-mom": {
+      "file": "audio/voice/preview-mom.mp3",
+      "role": "mom",
+      "hash": "60dced86b55db1896115eff96e72726fd03af6852d869e07deb37a43280df4fb",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "preview-hod": {
+      "file": "audio/voice/preview-hod.mp3",
+      "role": "hod",
+      "hash": "781f9f24707d7feb0d3cae3fde213c2469f813c6f96137037390fe554b187733",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "preview-demon": {
+      "file": "audio/voice/preview-demon.mp3",
+      "role": "demon",
+      "hash": "6b47ef99671989262814666a741d7ba7209c1e6acaeed4d6e6b4616442241dcd",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    },
+    "preview-overthinking": {
+      "file": "audio/voice/preview-overthinking.mp3",
+      "role": "overthinking",
+      "hash": "c290d05fae2da9107dd00523d6ce3f8ee8b17afd5732116b263cac577ba890fe",
+      "provider": "Windows SAPI / Microsoft Zira Desktop",
+      "rights": "Temporary local synthesis; commercial distribution clearance pending.",
+      "temporary": true
+    }
+  }
+}

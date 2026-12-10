@@ -1,0 +1,168 @@
+{
+  "id": "lunch-run",
+  "version": "1.0.0",
+  "chapter": "lunch-run",
+  "title": "The last samosa",
+  "description": "Chase the runaway snack and tag it with F.",
+  "difficulty": "easy",
+  "theme": "canteen",
+  "width": 2700,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2700,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 2540,
+      "y": 300,
+      "width": 51,
+      "height": 84
+    },
+    {
+      "id": "chai",
+      "kind": "checkpoint",
+      "x": 1200,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "kind": "desk",
+      "x": 500,
+      "y": 320,
+      "width": 80,
+      "height": 42,
+      "id": "desk-0"
+    },
+    {
+      "kind": "breakable",
+      "x": 815,
+      "y": 286,
+      "width": 112,
+      "height": 16,
+      "id": "breakable-1"
+    },
+    {
+      "kind": "box",
+      "x": 1120,
+      "y": 321,
+      "width": 38,
+      "height": 40,
+      "id": "box-2"
+    },
+    {
+      "kind": "falling",
+      "x": 1390,
+      "y": 190,
+      "width": 54,
+      "height": 44,
+      "id": "falling-3"
+    },
+    {
+      "kind": "chair",
+      "x": 1770,
+      "y": 325,
+      "width": 40,
+      "height": 30,
+      "id": "chair-4"
+    },
+    {
+      "kind": "bounce",
+      "x": 2050,
+      "y": 333,
+      "width": 75,
+      "height": 16,
+      "id": "bounce-5"
+    },
+    {
+      "id": "foe-0",
+      "kind": "enemy",
+      "x": 360,
+      "y": 315,
+      "width": 35,
+      "height": 60,
+      "ref": "samosa",
+      "range": 0
+    },
+    {
+      "id": "foe-1",
+      "kind": "enemy",
+      "x": 1400,
+      "y": 254,
+      "width": 35,
+      "height": 60,
+      "ref": "paper",
+      "range": 90
+    },
+    {
+      "id": "bro",
+      "kind": "npc",
+      "x": 880,
+      "y": 300,
+      "width": 45,
+      "height": 72,
+      "ref": "bro",
+      "temper": "neutral"
+    },
+    {
+      "id": "zone-0",
+      "kind": "region",
+      "x": 240,
+      "y": 270,
+      "width": 120,
+      "height": 210
+    }
+  ],
+  "events": [
+    {
+      "id": "say-0",
+      "when": "enter",
+      "target": "zone-0",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Lunch break just became a track event."
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "main",
+      "type": "retrieve",
+      "title": "Catch the last samosa",
+      "count": 1
+    }
+  ],
+  "completion": [
+    "main"
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "canteen",
+  "music": "canteen",
+  "parTime": 65,
+  "seed": 42,
+  "rewards": [
+    "merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "chase"
+  ],
+  "goalCount": 1,
+  "legacy": true
+}

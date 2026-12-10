@@ -1,0 +1,240 @@
+{
+  "id": "the-ghosts-origin",
+  "title": "The Ghost’s Origin",
+  "description": "Revisit the register and restore the Ghost’s memory.",
+  "chapter": "reality-corrupted",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 2140,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2140,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "the-ghosts-origin-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "reality-story",
+    "register-dimension"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1810,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2045,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "enemy",
+      "id": "specter",
+      "x": 720,
+      "y": 280,
+      "width": 55,
+      "height": 56,
+      "ref": "ghost",
+      "range": 85,
+      "dormant": true
+    },
+    {
+      "kind": "switch",
+      "id": "first-memory",
+      "x": 470,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "OPEN FIRST MEMORY [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "last-memory",
+      "x": 1080,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "OPEN LAST MEMORY [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "alliance",
+      "x": 1630,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "TALK TO THE GHOST [E]",
+      "prompt": "It remembers everybody except its own roll number.",
+      "choices": [
+        "You can come with me",
+        "Let’s close the register together"
+      ]
+    },
+    {
+      "id": "comedy-fake-checkpoint",
+      "kind": "region",
+      "x": 1340,
+      "y": 286,
+      "width": 92,
+      "height": 152
+    }
+  ],
+  "events": [
+    {
+      "id": "origin-first",
+      "when": "objective",
+      "target": "memory-one",
+      "actions": [
+        {
+          "type": "cinematic",
+          "text": "Before the warnings, a student waited outside the wrong classroom.",
+          "x": 625,
+          "y": 235
+        }
+      ]
+    },
+    {
+      "id": "origin-last",
+      "when": "objective",
+      "target": "memory-two",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "specter"
+        },
+        {
+          "type": "haunt",
+          "text": "Attendance Ghost: I marked myself absent one time. The register put me in charge of everybody else.",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "ally-0",
+      "when": "choice",
+      "target": "alliance-0",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "allied"
+        },
+        {
+          "type": "flag",
+          "target": "ghost-alliance"
+        },
+        {
+          "type": "spawn",
+          "target": "specter"
+        },
+        {
+          "type": "haunt",
+          "text": "Attendance Ghost: Fine. One team project. I actually promise to show up.",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "ally-1",
+      "when": "choice",
+      "target": "alliance-1",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "allied"
+        },
+        {
+          "type": "flag",
+          "target": "ghost-alliance"
+        },
+        {
+          "type": "spawn",
+          "target": "specter"
+        },
+        {
+          "type": "haunt",
+          "text": "Attendance Ghost: Fine. One team project. I actually promise to show up.",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "cue-fake-checkpoint",
+      "when": "enter",
+      "target": "comedy-fake-checkpoint",
+      "actions": [
+        {
+          "type": "comedy",
+          "target": "fake-checkpoint"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "memory-one",
+      "type": "switch",
+      "title": "Read the first memory",
+      "target": "first-memory",
+      "after": []
+    },
+    {
+      "id": "memory-two",
+      "type": "switch",
+      "title": "Read the last memory",
+      "target": "last-memory",
+      "after": [
+        "memory-one"
+      ]
+    },
+    {
+      "id": "allied",
+      "type": "dialogue",
+      "title": "Make peace with the Ghost",
+      "after": [
+        "memory-two"
+      ]
+    }
+  ],
+  "completion": [
+    "allied"
+  ],
+  "attendance": {
+    "initial": 75,
+    "thresholds": [
+      75,
+      60,
+      40
+    ],
+    "ghost": "specter",
+    "safe": [
+      "save"
+    ]
+  }
+}

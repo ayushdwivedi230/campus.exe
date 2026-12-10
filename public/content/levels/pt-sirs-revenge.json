@@ -1,0 +1,203 @@
+{
+  "id": "pt-sirs-revenge",
+  "title": "PT Sir’s Revenge",
+  "description": "Escape the playground. Release Shift to restore stamina. Duck or jump over whistles.",
+  "theme": "canteen",
+  "width": 2340,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "school-is-not-normal",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2340,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 2240,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "save",
+      "kind": "checkpoint",
+      "x": 1970,
+      "y": 311,
+      "width": 36,
+      "height": 35
+    },
+    {
+      "id": "coach",
+      "kind": "npc",
+      "x": 220,
+      "y": 300,
+      "width": 50,
+      "height": 70,
+      "ref": "pt",
+      "dormant": true
+    },
+    {
+      "id": "race",
+      "kind": "region",
+      "x": 340,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "hurdle",
+      "kind": "moving",
+      "x": 785,
+      "y": 320,
+      "width": 72,
+      "height": 34
+    },
+    {
+      "id": "equipment",
+      "kind": "falling",
+      "x": 1060,
+      "y": 174,
+      "width": 60,
+      "height": 37
+    },
+    {
+      "id": "whistle",
+      "kind": "region",
+      "x": 1290,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "hurdle-two",
+      "kind": "moving",
+      "x": 1490,
+      "y": 275,
+      "width": 105,
+      "height": 18
+    },
+    {
+      "id": "shortcut",
+      "kind": "switch",
+      "x": 1610,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "CRAWL TUNNEL [E]"
+    },
+    {
+      "id": "finish-line",
+      "kind": "region",
+      "x": 2120,
+      "y": 310,
+      "width": 150,
+      "height": 90
+    }
+  ],
+  "objectives": [
+    {
+      "id": "race-end",
+      "type": "reach",
+      "title": "Lose PT Sir beyond the finish line",
+      "target": "finish-line"
+    }
+  ],
+  "completion": [
+    "race-end"
+  ],
+  "events": [
+    {
+      "id": "coach-start",
+      "when": "enter",
+      "target": "race",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "coach"
+        },
+        {
+          "type": "dialogue",
+          "text": "PT Sir: Instagram pe athlete, ground pe absolute potato!"
+        },
+        {
+          "type": "shock",
+          "x": 490
+        }
+      ]
+    },
+    {
+      "id": "incoming",
+      "when": "enter",
+      "target": "whistle",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Whistle incoming! Jump or duck."
+        },
+        {
+          "type": "shock",
+          "x": 1430
+        }
+      ]
+    },
+    {
+      "id": "tunnel",
+      "when": "interact",
+      "target": "shortcut",
+      "actions": [
+        {
+          "type": "teleport",
+          "target": "player",
+          "x": 1860,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "coach-end",
+      "when": "objective",
+      "target": "race-end",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "coach"
+        },
+        {
+          "type": "cinematic",
+          "text": "PT Sir checks the stopwatch. It has given up.",
+          "x": 2160,
+          "y": 240
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "canteen",
+  "music": "canteen",
+  "seed": 143,
+  "parTime": 50,
+  "rewards": [
+    "pt-sirs-revenge-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "school-story",
+    "playground",
+    "stamina"
+  ],
+  "goalCount": 0
+}

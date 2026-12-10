@@ -1,0 +1,290 @@
+{
+  "id": "principal-supreme",
+  "title": "Principal Supreme",
+  "description": "Pull all three breakers in order. Keep clear of the bell and the desks.",
+  "theme": "office",
+  "width": 2500,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "school-is-not-normal",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2500,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 2400,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "save",
+      "kind": "checkpoint",
+      "x": 2130,
+      "y": 311,
+      "width": 36,
+      "height": 35
+    },
+    {
+      "id": "principal",
+      "kind": "npc",
+      "x": 570,
+      "y": 300,
+      "width": 50,
+      "height": 70,
+      "ref": "principal",
+      "dormant": true
+    },
+    {
+      "id": "released",
+      "kind": "npc",
+      "x": 2200,
+      "y": 300,
+      "width": 50,
+      "height": 70,
+      "ref": "ghost",
+      "dormant": true,
+      "temper": "neutral"
+    },
+    {
+      "id": "office-entry",
+      "kind": "region",
+      "x": 343,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "summoned",
+      "kind": "falling",
+      "x": 560,
+      "y": 159,
+      "width": 76,
+      "height": 37,
+      "dormant": true
+    },
+    {
+      "id": "shift-desk",
+      "kind": "moving",
+      "x": 1090,
+      "y": 274,
+      "width": 112,
+      "height": 21,
+      "dormant": true
+    },
+    {
+      "id": "detention",
+      "kind": "door",
+      "x": 1550,
+      "y": 289,
+      "width": 44,
+      "height": 100
+    },
+    {
+      "id": "phase-two-save",
+      "kind": "checkpoint",
+      "x": 825,
+      "y": 311,
+      "width": 36,
+      "height": 35
+    },
+    {
+      "id": "phase-three-save",
+      "kind": "checkpoint",
+      "x": 1450,
+      "y": 311,
+      "width": 36,
+      "height": 35
+    },
+    {
+      "id": "breaker-a",
+      "kind": "switch",
+      "x": 716,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "BREAKER I [E]"
+    },
+    {
+      "id": "breaker-b",
+      "kind": "switch",
+      "x": 1290,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "BREAKER II [E]"
+    },
+    {
+      "id": "breaker-c",
+      "kind": "switch",
+      "x": 1890,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "BREAKER III [E]"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "phase-one",
+      "type": "switch",
+      "title": "Phase I · Pull the first breaker",
+      "target": "breaker-a"
+    },
+    {
+      "id": "phase-two",
+      "type": "switch",
+      "title": "Phase II · Pull the second breaker",
+      "target": "breaker-b",
+      "after": [
+        "phase-one"
+      ]
+    },
+    {
+      "id": "phase-three",
+      "type": "switch",
+      "title": "Phase III · Break the bell",
+      "target": "breaker-c",
+      "after": [
+        "phase-two"
+      ]
+    }
+  ],
+  "completion": [
+    "phase-three"
+  ],
+  "events": [
+    {
+      "id": "principal-enters",
+      "when": "enter",
+      "target": "office-entry",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "principal"
+        },
+        {
+          "type": "spawn",
+          "target": "summoned"
+        },
+        {
+          "type": "door",
+          "target": "exit"
+        },
+        {
+          "type": "dialogue",
+          "text": "Principal: Tumhe pata hai main kaun hoon? Player: Sir, ID card dikha do."
+        }
+      ]
+    },
+    {
+      "id": "time-bell",
+      "when": "objective",
+      "target": "phase-one",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "shift-desk"
+        },
+        {
+          "type": "slow",
+          "value": 2400
+        },
+        {
+          "type": "shock",
+          "x": 925
+        },
+        {
+          "type": "door",
+          "target": "detention"
+        },
+        {
+          "type": "dialogue",
+          "text": "Bell telegraph: the next ring slows time. Keep moving."
+        }
+      ]
+    },
+    {
+      "id": "detention-arena",
+      "when": "objective",
+      "target": "phase-two",
+      "actions": [
+        {
+          "type": "door",
+          "target": "detention",
+          "value": 0
+        },
+        {
+          "type": "move",
+          "target": "shift-desk",
+          "x": 1690,
+          "y": 291
+        },
+        {
+          "type": "music",
+          "target": "canteen"
+        },
+        {
+          "type": "shock",
+          "x": 1720
+        },
+        {
+          "type": "dialogue",
+          "text": "The office has become a detention arena. Final breaker ahead."
+        }
+      ]
+    },
+    {
+      "id": "liberation",
+      "when": "objective",
+      "target": "phase-three",
+      "actions": [
+        {
+          "type": "door",
+          "target": "exit",
+          "value": 0
+        },
+        {
+          "type": "despawn",
+          "target": "principal"
+        },
+        {
+          "type": "spawn",
+          "target": "released"
+        },
+        {
+          "type": "bell-break"
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "office",
+  "music": "office",
+  "seed": 143,
+  "parTime": 50,
+  "rewards": [
+    "principal-supreme-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "school-story",
+    "principal-office"
+  ],
+  "goalCount": 0
+}

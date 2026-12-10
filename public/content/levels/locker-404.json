@@ -1,0 +1,228 @@
+{
+  "id": "locker-404",
+  "title": "Locker 404",
+  "description": "Follow the lost property clues and find the locker that contains an impossible room.",
+  "theme": "office",
+  "width": 2050,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "school-is-not-normal",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2050,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 1950,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "save",
+      "kind": "checkpoint",
+      "x": 1680,
+      "y": 311,
+      "width": 36,
+      "height": 35
+    },
+    {
+      "id": "clue",
+      "kind": "switch",
+      "x": 330,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "LOST PROPERTY [E]"
+    },
+    {
+      "id": "wrong",
+      "kind": "switch",
+      "x": 570,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "LOCKER 403 [E]"
+    },
+    {
+      "id": "occupied",
+      "kind": "switch",
+      "x": 810,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "LOCKER 405 [E]"
+    },
+    {
+      "id": "impossible",
+      "kind": "switch",
+      "x": 1050,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "LOCKER 404 [E]"
+    },
+    {
+      "id": "other",
+      "kind": "npc",
+      "x": 866,
+      "y": 300,
+      "width": 50,
+      "height": 70,
+      "ref": "backbencher",
+      "dormant": true
+    },
+    {
+      "id": "secret-room",
+      "kind": "secret",
+      "x": 1400,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "golden-slip",
+      "kind": "item",
+      "x": 1400,
+      "y": 275,
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "return",
+      "kind": "switch",
+      "x": 1500,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "RETURN LEVER [E]"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "note",
+      "type": "switch",
+      "title": "Read the lost property note",
+      "target": "clue"
+    },
+    {
+      "id": "bonus",
+      "type": "collect",
+      "title": "Find the golden hall pass",
+      "target": "golden-slip",
+      "optional": true,
+      "hidden": true
+    },
+    {
+      "id": "locker",
+      "type": "switch",
+      "title": "Find the locker with no file",
+      "target": "impossible",
+      "after": [
+        "note"
+      ]
+    }
+  ],
+  "completion": [
+    "locker"
+  ],
+  "events": [
+    {
+      "id": "instructions",
+      "when": "interact",
+      "target": "clue",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Lost property: 403 is forbidden. 405 is occupied. The locker with no file is 404."
+        }
+      ]
+    },
+    {
+      "id": "scare",
+      "when": "interact",
+      "target": "wrong",
+      "actions": [
+        {
+          "type": "scare",
+          "text": "ID CARD KAHAN HAI?!"
+        }
+      ]
+    },
+    {
+      "id": "imposter",
+      "when": "interact",
+      "target": "occupied",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "other"
+        },
+        {
+          "type": "dialogue",
+          "text": "Other Backbencher: Find your own locker!",
+          "hindi": "Apni locker dhund!",
+          "edgy": "Abe apni locker dhund!"
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "when": "objective",
+      "target": "locker",
+      "actions": [
+        {
+          "type": "teleport",
+          "target": "player",
+          "x": 1370,
+          "y": 306
+        },
+        {
+          "type": "dialogue",
+          "text": "Room 404 found: a corridor inside the corridor."
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "when": "interact",
+      "target": "return",
+      "actions": [
+        {
+          "type": "teleport",
+          "target": "player",
+          "x": 1725,
+          "y": 303
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "office",
+  "music": "office",
+  "seed": 143,
+  "parTime": 50,
+  "rewards": [
+    "locker-404-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "school-story",
+    "corridor"
+  ],
+  "goalCount": 0
+}

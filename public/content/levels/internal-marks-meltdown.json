@@ -1,0 +1,193 @@
+{
+  "id": "internal-marks-meltdown",
+  "title": "Internal Marks Meltdown",
+  "description": "Recover three marks, recharge the emergency station and leave before the next collapse.",
+  "theme": "campus",
+  "width": 2320,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "college-is-cursed",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2320,
+    "height": 400
+  },
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 302,
+      "width": 38,
+      "height": 50
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2220,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1970,
+      "y": 312,
+      "width": 36,
+      "height": 40
+    },
+    {
+      "kind": "region",
+      "id": "cracks",
+      "x": 300,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "falling",
+      "id": "mark-a",
+      "x": 680,
+      "y": 156,
+      "width": 70,
+      "height": 34
+    },
+    {
+      "kind": "falling",
+      "id": "mark-b",
+      "x": 1100,
+      "y": 166,
+      "width": 68,
+      "height": 36
+    },
+    {
+      "kind": "falling",
+      "id": "mark-c",
+      "x": 1530,
+      "y": 166,
+      "width": 70,
+      "height": 34
+    },
+    {
+      "kind": "moving",
+      "id": "fallen-ledge",
+      "x": 1315,
+      "y": 283,
+      "width": 105,
+      "height": 20
+    },
+    {
+      "kind": "item",
+      "id": "internal-a",
+      "x": 475,
+      "y": 283,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "kind": "item",
+      "id": "internal-b",
+      "x": 845,
+      "y": 283,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "kind": "item",
+      "id": "internal-c",
+      "x": 1440,
+      "y": 283,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "kind": "switch",
+      "id": "emergency",
+      "x": 1795,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "EMERGENCY RECOUNT [E]"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "marks",
+      "type": "collect",
+      "title": "Recover three floating marks",
+      "after": [],
+      "count": 3
+    },
+    {
+      "id": "recover",
+      "type": "switch",
+      "title": "Stabilize the room at the emergency recount",
+      "target": "emergency",
+      "after": [
+        "marks"
+      ]
+    }
+  ],
+  "completion": [
+    "recover"
+  ],
+  "events": [
+    {
+      "id": "start-collapse",
+      "when": "enter",
+      "target": "cracks",
+      "actions": [
+        {
+          "type": "collapse",
+          "value": 22000,
+          "target": "fallen-ledge"
+        },
+        {
+          "type": "shock",
+          "x": 704
+        },
+        {
+          "type": "dialogue",
+          "text": "HOD: Falling marks will be counted as falling equipment. Duck."
+        }
+      ]
+    },
+    {
+      "id": "recount",
+      "when": "objective",
+      "target": "recover",
+      "actions": [
+        {
+          "type": "collapse",
+          "value": 0
+        },
+        {
+          "type": "resource",
+          "value": 50
+        },
+        {
+          "type": "dialogue",
+          "text": "The recount stabilized the room. The HOD is still calculating."
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "campus",
+  "music": "campus",
+  "seed": 573,
+  "parTime": 70,
+  "rewards": [
+    "internal-marks-meltdown-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "college-story",
+    "marks-vault"
+  ],
+  "goalCount": 0
+}

@@ -1,0 +1,220 @@
+{
+  "id": "staff-room-dimension",
+  "title": "Staff Room Dimension",
+  "description": "Power the tea lift, find the corridor loop, and print the Principal’s secret report.",
+  "theme": "office",
+  "width": 2380,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "school-is-not-normal",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2380,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 2280,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "id": "save",
+      "kind": "checkpoint",
+      "x": 2010,
+      "y": 311,
+      "width": 36,
+      "height": 35
+    },
+    {
+      "id": "tea",
+      "kind": "switch",
+      "x": 350,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "CHAI STATION [E]"
+    },
+    {
+      "id": "lift",
+      "kind": "moving",
+      "x": 690,
+      "y": 267,
+      "width": 135,
+      "height": 18,
+      "dormant": true
+    },
+    {
+      "id": "staff",
+      "kind": "npc",
+      "x": 891,
+      "y": 300,
+      "width": 50,
+      "height": 70,
+      "ref": "professor",
+      "dormant": true
+    },
+    {
+      "id": "staff-desk",
+      "kind": "desk",
+      "x": 632,
+      "y": 282,
+      "width": 110,
+      "height": 18
+    },
+    {
+      "id": "warp",
+      "kind": "switch",
+      "x": 1130,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "CORRIDOR LOOP [E]"
+    },
+    {
+      "id": "bro-staff",
+      "kind": "npc",
+      "x": 1550,
+      "y": 300,
+      "width": 50,
+      "height": 70,
+      "ref": "bro",
+      "dormant": false
+    },
+    {
+      "id": "copier",
+      "kind": "switch",
+      "x": 1820,
+      "y": 307,
+      "width": 110,
+      "height": 85,
+      "text": "PHOTOCOPIER [E]",
+      "prompt": "Bro.exe is somehow already here. What should the copier print?",
+      "choices": [
+        "Principal's bell report",
+        "Forty copies of nothing"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "brew",
+      "type": "switch",
+      "title": "Power the chai lift",
+      "target": "tea"
+    },
+    {
+      "id": "report",
+      "type": "dialogue",
+      "title": "Print the bell report",
+      "after": [
+        "brew"
+      ]
+    }
+  ],
+  "completion": [
+    "report"
+  ],
+  "events": [
+    {
+      "id": "brewing",
+      "when": "objective",
+      "target": "brew",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "lift"
+        },
+        {
+          "type": "spawn",
+          "target": "staff"
+        },
+        {
+          "type": "stun",
+          "target": "staff",
+          "value": 9000
+        },
+        {
+          "type": "dialogue",
+          "text": "Lift powered by chai. The staff have paused for tea."
+        }
+      ]
+    },
+    {
+      "id": "warp-on",
+      "when": "interact",
+      "target": "warp",
+      "actions": [
+        {
+          "type": "teleport",
+          "target": "player",
+          "x": 1490,
+          "y": 300
+        },
+        {
+          "type": "dialogue",
+          "text": "The corridor loops through the staff fridge. Bro.exe waves."
+        }
+      ]
+    },
+    {
+      "id": "report-print",
+      "when": "choice",
+      "target": "copier-0",
+      "actions": [
+        {
+          "type": "objective",
+          "target": "report"
+        },
+        {
+          "type": "dialogue",
+          "text": "REPORT: The Principal’s bell loses power when all three breakers are pulled."
+        }
+      ]
+    },
+    {
+      "id": "blank",
+      "when": "choice",
+      "target": "copier-1",
+      "actions": [
+        {
+          "type": "scare",
+          "text": "PC LOAD CHAI"
+        },
+        {
+          "type": "dialogue",
+          "text": "The copier demands toner and emotional support."
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "office",
+  "music": "office",
+  "seed": 143,
+  "parTime": 50,
+  "rewards": [
+    "staff-room-dimension-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "school-story",
+    "staff-room",
+    "stealth"
+  ],
+  "goalCount": 0
+}

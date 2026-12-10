@@ -1,0 +1,27 @@
+name: Campus release
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npx --yes prettier@3.6.2 --check src/entry.tsx src/commerce tests/ads.test.ts tests/performance.spec.ts
+      - run: npm test
+      - run: npm run build
+      - run: python scripts/package-portal.py
+      - run: npm run test:live
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --retries=1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: campus-static
+          path: |
+            dist
+            campus-html5.zip

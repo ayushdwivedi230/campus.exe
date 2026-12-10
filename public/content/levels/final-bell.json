@@ -1,0 +1,156 @@
+{
+  "id": "final-bell",
+  "version": "1.0.0",
+  "chapter": "final-bell",
+  "title": "The final bell",
+  "description": "Strike the bell three times with F, then exit.",
+  "difficulty": "easy",
+  "theme": "office",
+  "width": 2600,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2600,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 2450,
+      "y": 300,
+      "width": 51,
+      "height": 84
+    },
+    {
+      "id": "office",
+      "kind": "checkpoint",
+      "x": 1250,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "kind": "box",
+      "x": 370,
+      "y": 321,
+      "width": 38,
+      "height": 40,
+      "id": "box-0"
+    },
+    {
+      "kind": "wall",
+      "x": 660,
+      "y": 296,
+      "width": 42,
+      "height": 90,
+      "id": "wall-1"
+    },
+    {
+      "kind": "moving",
+      "x": 900,
+      "y": 270,
+      "width": 115,
+      "height": 16,
+      "id": "moving-2"
+    },
+    {
+      "kind": "locker",
+      "x": 1100,
+      "y": 300,
+      "width": 42,
+      "height": 82,
+      "id": "locker-3"
+    },
+    {
+      "kind": "breakable",
+      "x": 1480,
+      "y": 274,
+      "width": 100,
+      "height": 16,
+      "id": "breakable-4"
+    },
+    {
+      "id": "foe-0",
+      "kind": "enemy",
+      "x": 780,
+      "y": 289,
+      "width": 35,
+      "height": 60,
+      "ref": "ghost",
+      "range": 95
+    },
+    {
+      "id": "bell",
+      "kind": "boss",
+      "x": 2040,
+      "y": 285,
+      "width": 70,
+      "height": 80,
+      "ref": "bell",
+      "health": 3,
+      "range": 120
+    },
+    {
+      "id": "zone-0",
+      "kind": "region",
+      "x": 1610,
+      "y": 270,
+      "width": 120,
+      "height": 210
+    }
+  ],
+  "events": [
+    {
+      "id": "say-0",
+      "when": "enter",
+      "target": "zone-0",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "The bell rewinds time. Strike between rings!"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "main",
+      "type": "boss",
+      "title": "Silence the cursed bell",
+      "count": 3
+    }
+  ],
+  "completion": [
+    "main"
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "office",
+  "music": "office",
+  "parTime": 65,
+  "seed": 42,
+  "rewards": [
+    "merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "puzzle"
+  ],
+  "goalCount": 3,
+  "legacy": true,
+  "puzzle": {
+    "plate": 540,
+    "gate": 610
+  },
+  "finale": true
+}

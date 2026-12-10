@@ -1,0 +1,425 @@
+{
+  "id": "the-system",
+  "title": "The System",
+  "description": "Use four exposed breakers to shut down the reality controller with the Ghost.",
+  "chapter": "reality-corrupted",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 3040,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 3040,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "the-system-merit",
+    "academic-comeback",
+    "bhoot-bhi-tere-se-pareshan-hai"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "reality-story",
+    "system-core",
+    "system-finale"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 2710,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2945,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "enemy",
+      "id": "specter",
+      "x": 2520,
+      "y": 280,
+      "width": 55,
+      "height": 56,
+      "ref": "ghost",
+      "range": 85,
+      "dormant": true
+    },
+    {
+      "kind": "npc",
+      "id": "summoned",
+      "x": 620,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "deadline",
+      "dormant": true
+    },
+    {
+      "kind": "npc",
+      "id": "paper-wave",
+      "x": 1820,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "swarm",
+      "dormant": true
+    },
+    {
+      "kind": "npc",
+      "id": "echo",
+      "x": 2110,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "clone",
+      "dormant": true
+    },
+    {
+      "kind": "checkpoint",
+      "id": "phase-a-save",
+      "x": 885,
+      "y": 312,
+      "width": 44,
+      "height": 50
+    },
+    {
+      "kind": "checkpoint",
+      "id": "phase-c-save",
+      "x": 2170,
+      "y": 312,
+      "width": 44,
+      "height": 50
+    },
+    {
+      "kind": "falling",
+      "id": "stamp",
+      "x": 568,
+      "y": 162,
+      "width": 70,
+      "height": 34,
+      "dormant": true
+    },
+    {
+      "kind": "moving",
+      "id": "core-platform",
+      "x": 1690,
+      "y": 276,
+      "width": 124,
+      "height": 21,
+      "dormant": true
+    },
+    {
+      "kind": "switch",
+      "id": "breaker-0",
+      "x": 770,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "HAZARD BREAKER [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "breaker-1",
+      "x": 1300,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "RULE BREAKER [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "breaker-2",
+      "x": 1970,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "PATTERN BREAKER [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "breaker-3",
+      "x": 2525,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "COOPERATION BREAKER [E]"
+    },
+    {
+      "kind": "checkpoint",
+      "id": "phase-b-save",
+      "x": 1530,
+      "y": 312,
+      "width": 46,
+      "height": 58
+    }
+  ],
+  "events": [
+    {
+      "id": "core-start",
+      "when": "enter",
+      "target": "start",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "summoned"
+        },
+        {
+          "type": "door",
+          "target": "exit"
+        },
+        {
+          "type": "cinematic",
+          "text": "REALITY CONTROL SYSTEM: Please hold while we ruin your day.",
+          "x": 340,
+          "y": 225
+        }
+      ]
+    },
+    {
+      "id": "phase-a",
+      "when": "objective",
+      "target": "core-0",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "target": "phase-a-save"
+        },
+        {
+          "type": "despawn",
+          "target": "summoned"
+        },
+        {
+          "type": "music",
+          "target": "campus"
+        },
+        {
+          "type": "dialogue",
+          "text": "Warning: the next pulse will briefly slow movement."
+        }
+      ]
+    },
+    {
+      "id": "phase-b",
+      "when": "objective",
+      "target": "core-1",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "core-platform"
+        },
+        {
+          "type": "spawn",
+          "target": "paper-wave"
+        },
+        {
+          "type": "music",
+          "target": "canteen"
+        },
+        {
+          "type": "dialogue",
+          "text": "Old assignments are now sharing a processor with your thoughts."
+        },
+        {
+          "type": "checkpoint",
+          "target": "phase-b-save"
+        },
+        {
+          "type": "power"
+        },
+        {
+          "type": "stun",
+          "target": "paper-wave",
+          "value": 4800
+        }
+      ]
+    },
+    {
+      "id": "phase-c",
+      "when": "objective",
+      "target": "core-2",
+      "actions": [
+        {
+          "type": "checkpoint",
+          "target": "phase-c-save"
+        },
+        {
+          "type": "despawn",
+          "target": "echo"
+        },
+        {
+          "type": "despawn",
+          "target": "paper-wave"
+        },
+        {
+          "type": "spawn",
+          "target": "specter"
+        },
+        {
+          "type": "haunt",
+          "text": "Attendance Ghost: I’ll hold the rules steady. When the last shield drops, hit that breaker.",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "shutdown",
+      "when": "objective",
+      "target": "core-3",
+      "actions": [
+        {
+          "type": "door",
+          "target": "exit",
+          "value": 0
+        },
+        {
+          "type": "credits",
+          "text": "ATTENDANCE VERIFIED · 75%. Shut down complete."
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "core-0",
+      "type": "switch",
+      "title": "Phase 1 · Hazard breaker",
+      "target": "breaker-0",
+      "after": []
+    },
+    {
+      "id": "core-1",
+      "type": "switch",
+      "title": "Phase 2 · Rule breaker",
+      "target": "breaker-1",
+      "after": [
+        "core-0"
+      ]
+    },
+    {
+      "id": "core-2",
+      "type": "switch",
+      "title": "Phase 3 · Pattern breaker",
+      "target": "breaker-2",
+      "after": [
+        "core-1"
+      ]
+    },
+    {
+      "id": "core-3",
+      "type": "switch",
+      "title": "Phase 4 · Cooperation breaker",
+      "target": "breaker-3",
+      "after": [
+        "core-2"
+      ]
+    }
+  ],
+  "completion": [
+    "core-3"
+  ],
+  "attendance": {
+    "initial": 75,
+    "thresholds": [
+      75,
+      60,
+      40
+    ],
+    "ghost": "specter",
+    "safe": [
+      "save",
+      "phase-a-save",
+      "phase-c-save"
+    ]
+  },
+  "bossPhases": [
+    {
+      "goal": "core-0",
+      "label": "Hazard pulse",
+      "interval": 6200,
+      "warning": 850,
+      "weakness": 4600,
+      "pattern": [
+        {
+          "type": "spawn",
+          "target": "stamp"
+        },
+        {
+          "type": "shock",
+          "x": 745
+        }
+      ]
+    },
+    {
+      "goal": "core-1",
+      "label": "Rule pulse",
+      "interval": 6200,
+      "warning": 850,
+      "weakness": 4600,
+      "pattern": [
+        {
+          "type": "slow",
+          "value": 1150
+        },
+        {
+          "type": "shock",
+          "x": 1275
+        }
+      ]
+    },
+    {
+      "goal": "core-2",
+      "label": "Pattern pulse",
+      "interval": 6200,
+      "warning": 850,
+      "weakness": 4600,
+      "pattern": [
+        {
+          "type": "spawn",
+          "target": "echo"
+        },
+        {
+          "type": "shock",
+          "x": 1945
+        }
+      ]
+    },
+    {
+      "goal": "core-3",
+      "label": "Cooperation pulse",
+      "interval": 6200,
+      "warning": 850,
+      "weakness": 4600,
+      "pattern": [
+        {
+          "type": "shock",
+          "x": 2500
+        }
+      ]
+    }
+  ],
+  "finale": true
+}

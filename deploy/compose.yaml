@@ -1,0 +1,25 @@
+services:
+  game:
+    build: ..
+    environment:
+      CAMPUS_ORIGIN: https://${CAMPUS_DOMAIN:?set CAMPUS_DOMAIN}
+      CAMPUS_PUBLISH_TOKEN: ${CAMPUS_PUBLISH_TOKEN:-}
+      CAMPUS_VERIFIER_TOKEN: ${CAMPUS_VERIFIER_TOKEN:-}
+    volumes: [campus:/data]
+    restart: unless-stopped
+  https:
+    image: caddy:2
+    environment:
+      CAMPUS_DOMAIN: ${CAMPUS_DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "certificates:/data"]
+    restart: unless-stopped
+  postgres:
+    profiles: [migration]
+    image: postgres:17
+    env_file: postgres.env
+    volumes: ["postgres:/var/lib/postgresql/data", "./postgres:/docker-entrypoint-initdb.d:ro"]
+volumes:
+  campus:
+  certificates:
+  postgres:

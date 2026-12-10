@@ -1,0 +1,95 @@
+{
+  "id": "quiet-period",
+  "version": "1.0.0",
+  "chapter": "after-class",
+  "title": "Silent study period",
+  "description": "Hold S to duck below the flying hall monitor, then reach the quiet zone.",
+  "difficulty": "easy",
+  "theme": "office",
+  "width": 1080,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1080,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 1000,
+      "y": 300,
+      "width": 51,
+      "height": 84
+    },
+    {
+      "id": "save",
+      "kind": "checkpoint",
+      "x": 740,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "monitor",
+      "kind": "enemy",
+      "x": 495,
+      "y": 258,
+      "width": 36,
+      "height": 70,
+      "ref": "paper",
+      "range": 40
+    },
+    {
+      "id": "locker",
+      "kind": "locker",
+      "x": 335,
+      "y": 300,
+      "width": 54,
+      "height": 82
+    },
+    {
+      "id": "quiet-zone",
+      "kind": "region",
+      "x": 850,
+      "y": 275,
+      "width": 110,
+      "height": 170
+    }
+  ],
+  "events": [],
+  "objectives": [
+    {
+      "id": "main",
+      "type": "undetected",
+      "target": "quiet-zone",
+      "title": "Reach the quiet zone unseen"
+    }
+  ],
+  "completion": [
+    "main"
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "office",
+  "music": "office",
+  "parTime": 65,
+  "seed": 42,
+  "rewards": [
+    "merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "stealth"
+  ],
+  "goalCount": 0
+}

@@ -1,0 +1,223 @@
+{
+  "id": "overthinking-monster",
+  "title": "Overthinking Monster",
+  "description": "Use the focus station, dismiss the decoy, then ground your thoughts.",
+  "chapter": "life-exe-has-crashed",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 2330,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2330,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "overthinking-monster-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "life-story",
+    "rest-dimension",
+    "paper-throw"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 2000,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2235,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "npc",
+      "id": "clone-a",
+      "x": 690,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "clone",
+      "dormant": true
+    },
+    {
+      "kind": "npc",
+      "id": "clone-b",
+      "x": 1340,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "clone",
+      "dormant": true
+    },
+    {
+      "kind": "switch",
+      "id": "focus",
+      "x": 442,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "FOCUS STATION [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "decoy",
+      "x": 925,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "THINK HARDER [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "ground",
+      "x": 1630,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "GROUNDING SWITCH [E]"
+    },
+    {
+      "kind": "checkpoint",
+      "id": "focus-save",
+      "x": 1130,
+      "y": 312,
+      "width": 50,
+      "height": 60
+    }
+  ],
+  "events": [
+    {
+      "id": "focus-calm",
+      "when": "objective",
+      "target": "focus-first",
+      "actions": [
+        {
+          "type": "charge",
+          "value": 90
+        },
+        {
+          "type": "power"
+        },
+        {
+          "type": "music",
+          "target": "campus"
+        },
+        {
+          "type": "checkpoint",
+          "target": "focus-save"
+        },
+        {
+          "type": "despawn",
+          "target": "clone-a"
+        }
+      ]
+    },
+    {
+      "id": "decoy-rule",
+      "when": "interact",
+      "target": "decoy",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "This switch only produces a second switch to worry about."
+        }
+      ]
+    },
+    {
+      "id": "no-more",
+      "when": "objective",
+      "target": "grounded",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "clone-a"
+        },
+        {
+          "type": "despawn",
+          "target": "clone-b"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "focus-first",
+      "type": "switch",
+      "title": "Activate the focus station",
+      "target": "focus",
+      "after": []
+    },
+    {
+      "id": "grounded",
+      "type": "switch",
+      "title": "Use the grounding switch",
+      "target": "ground",
+      "after": [
+        "focus-first"
+      ]
+    }
+  ],
+  "completion": [
+    "grounded"
+  ],
+  "bossPhases": [
+    {
+      "goal": "focus-first",
+      "label": "A duplicate thought",
+      "interval": 6200,
+      "warning": 850,
+      "weakness": 4600,
+      "pattern": [
+        {
+          "type": "spawn",
+          "target": "clone-a"
+        },
+        {
+          "type": "shock"
+        }
+      ]
+    },
+    {
+      "goal": "grounded",
+      "label": "A loop of worries",
+      "interval": 6200,
+      "warning": 850,
+      "weakness": 4600,
+      "pattern": [
+        {
+          "type": "spawn",
+          "target": "clone-b"
+        },
+        {
+          "type": "shock"
+        }
+      ]
+    }
+  ]
+}

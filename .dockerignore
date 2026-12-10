@@ -1,0 +1,11 @@
+.git
+node_modules
+dist
+.env
+.env.*
+.campus-data*
+test-results
+playwright-report
+*.sqlite*
+deploy/postgres.env
+campus-html5.zip

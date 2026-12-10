@@ -1,0 +1,127 @@
+.studio,
+.content-library {
+  padding: clamp(12px, 2vw, 32px);
+  max-width: 1800px;
+  margin: auto;
+  color: #e1e7ec;
+  background: #161b26;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+}
+.studio header,
+.studio nav,
+.viewbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.studio header div {
+  margin-right: auto;
+}
+.studio small,
+.studio h2 {
+  color: #8adcca;
+  letter-spacing: 0.08em;
+}
+.studio h1 {
+  font-size: 32px;
+  margin: 4px 0 12px;
+}
+.studio h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.studio button,
+.studio select,
+.studio input:not([type="checkbox"]),
+.studio textarea {
+  background: #232b39;
+  color: #e4ecf1;
+  border: 1px solid #465061;
+  border-radius: 5px;
+  padding: 6px;
+  font: inherit;
+}
+.studio button {
+  cursor: pointer;
+}
+.studio button[aria-pressed="true"],
+.studio .launch {
+  background: #84dbc3;
+  color: #18242a;
+}
+.studio button:disabled {
+  opacity: 0.45;
+}
+.studio nav {
+  padding: 12px 0;
+  border-block: 1px solid #394353;
+}
+.workbench {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 240px;
+  gap: 12px;
+  margin-top: 16px;
+}
+.workbench aside,
+.workbench article {
+  min-width: 0;
+}
+.workbench aside > button {
+  margin: 2px;
+}
+.workbench aside label,
+.studio details {
+  display: block;
+  margin: 10px 0;
+}
+.workbench aside input,
+.workbench aside select,
+.studio textarea {
+  width: 100%;
+}
+.studio textarea {
+  height: 170px;
+  font: 12px monospace;
+}
+.studio canvas {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 54vh, 650px);
+  touch-action: none;
+  border: 1px solid #45536b;
+}
+.viewbar {
+  padding: 8px 0;
+}
+.viewbar strong {
+  margin-right: auto;
+}
+.studio pre {
+  white-space: pre-wrap;
+  color: #fbd699;
+}
+.content-library section {
+  padding: 16px;
+  border-bottom: 1px solid #596777;
+}
+.content-library a {
+  display: inline-block;
+  color: #94e4d1;
+  margin: 6px 20px 6px 0;
+}
+.content-library img {
+  float: right;
+}
+@media (max-width: 800px) {
+  .workbench {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  .workbench aside:last-child {
+    grid-column: 1/-1;
+  }
+  .studio canvas {
+    height: 360px;
+  }
+}

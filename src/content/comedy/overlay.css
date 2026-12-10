@@ -1,0 +1,62 @@
+.comedy-card {
+  position: absolute;
+  z-index: 8;
+  top: 52px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: min(370px, calc(100% - 24px));
+  padding: 10px 13px;
+  background: #211a32f2;
+  color: #fff6d8;
+  border: 1px solid #a681ed;
+  border-radius: 8px;
+  box-shadow: 0 6px 22px #12091e88;
+}
+.comedy-card img {
+  width: 45px;
+  height: 54px;
+  object-fit: contain;
+}
+.comedy-card [role="status"] {
+  flex: 1;
+  min-width: 150px;
+}
+.comedy-card p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.comedy-card button {
+  cursor: pointer;
+  min-height: 34px;
+  padding-inline: 9px;
+}
+.comedy-card.comedy-scare img {
+  animation: comedy-lunge 0.32s ease-out both;
+}
+.comedy-card.comedy-left {
+  left: 12px;
+  right: auto;
+}
+.comedy-card.comedy-hud {
+  top: 12px;
+}
+.comedy-card.comedy-spotlight {
+  box-shadow: 0 0 42px #f9d27988;
+}
+@keyframes comedy-lunge {
+  from {
+    transform: translateX(17px) scale(0.7);
+  }
+  to {
+    transform: translateX(0) scale(1.07);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comedy-card.comedy-scare img {
+    animation: none;
+  }
+}

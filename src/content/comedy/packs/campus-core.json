@@ -1,0 +1,947 @@
+{
+  "version": 1,
+  "id": "campus-core",
+  "dialogue": {
+    "attendance-updated": {
+      "clean": "College mein toh milta nahi hai tu."
+    },
+    "bro-needs-500": {
+      "clean": "Press Interact to decline Bro’s suspicious request for snack money."
+    },
+    "mom-calling": {
+      "clean": "Press Interact to file a reply before the reminder expires."
+    },
+    "monday-detected": {
+      "clean": "Monday gravity incoming. The floor just got slightly more persuasive."
+    },
+    "backbencher-privilege": {
+      "clean": "The register has temporarily forgotten your face."
+    },
+    "delulu-mode": {
+      "clean": "Imagine a platform. Wait, that one is real for a moment."
+    },
+    "low-battery": {
+      "clean": "Your phone has put the wallpaper on energy-saving leave."
+    },
+    "network-error": {
+      "clean": "Wi-Fi failed to connect emotionally."
+    },
+    "main-character": {
+      "clean": "An imaginary fan club demands this unnecessary entrance."
+    },
+    "academic-comeback": {
+      "clean": "The timetable gave you a free battery top-up. Use it before it notices."
+    },
+    "crush-nearby": {
+      "clean": "Your legs have switched to polite small talk."
+    },
+    "principal-inspection": {
+      "clean": "ID card kahan hai? You can keep walking."
+    },
+    "deadline-advanced": {
+      "clean": "Optional: press Interact to claim a one-minute extension."
+    },
+    "topper-aura": {
+      "clean": "Kuch nahi padha yaar. Bas teen baar revise kiya hai."
+    },
+    "canon-event": {
+      "clean": "Trust me bhai. I’ve watched somebody else do this."
+    },
+    "samosa-tax": {
+      "clean": "The samosa wants a receipt. Press Interact to show an empty pocket."
+    },
+    "brain-loading": {
+      "clean": "Brain.exe 99%. Walk a few steps to load the last 1%, or press Interact to retry."
+    },
+    "guest-appearance": {
+      "clean": "Tera classroom ke saath long-distance relationship hai kya?"
+    },
+    "under-desk": {
+      "clean": "The floor is accepting applications. You have been shortlisted."
+    },
+    "notification-hijack": {
+      "clean": "You have one new reminder to stop checking reminders."
+    },
+    "golden-samosa": {
+      "clean": "I contain the last potato. And the entire semester."
+    },
+    "idle-narrator": {
+      "clean": "Bhai, even the pause screen is waiting for you."
+    },
+    "ghost-hud": {
+      "clean": "You looked away. I borrowed the attendance bar."
+    },
+    "deadline-spinner": {
+      "clean": "The deadline forgot to load. Your footsteps are buffering too."
+    },
+    "aura-minus": {
+      "clean": "Aura minus infinity. Good thing the floor has no leaderboard."
+    },
+    "samosa-defeat": {
+      "clean": "Imagine losing to a samosa. I’m putting it on my résumé."
+    },
+    "respectful-skill": {
+      "clean": "Skill issue, respectfully. The next attempt is on the house."
+    },
+    "bhai-confidence": {
+      "clean": "Bhai got a little too confident there.",
+      "hostel": "Bhai ne confidence mein haga hai.",
+      "streamer": "Bhai got a little too confident there."
+    },
+    "come-back-later": {
+      "clean": "Academic comeback postponed. Bring snacks to the next attempt."
+    },
+    "ghost-review": {
+      "clean": "Bhoot bhi disappoint ho gaya. I’ll still be here for attempt two."
+    },
+    "downfall-counter": {
+      "clean": "Bhai ka downfall ruk hi nahi raha."
+    },
+    "system-review": {
+      "clean": "You tried to crash the system. The system submitted a complaint.",
+      "hostel": "System phaadne nikla tha, system ne hi phaad di."
+    },
+    "half-mark": {
+      "clean": "A half mark has declared independence."
+    },
+    "proxy-service": {
+      "clean": "Your proxy sent a proxy. They’re both absent."
+    },
+    "library-fine": {
+      "clean": "A library fine has accrued enough interest to buy the library."
+    },
+    "extra-sheet": {
+      "clean": "The narrator asked for an extra sheet just to feel productive."
+    },
+    "pocket-chai": {
+      "clean": "Emergency chai has been approved by the department of pockets."
+    },
+    "quiet-period": {
+      "clean": "Take a breath. The corridor has agreed to mind its business."
+    },
+    "mess-menu": {
+      "clean": "Tomorrow’s special is yesterday, reheated."
+    },
+    "wrong-room": {
+      "clean": "Walked into the wrong room. Stayed to avoid looking confused."
+    },
+    "print-jam": {
+      "clean": "The printer is expressing itself through paper jams."
+    },
+    "receipt": {
+      "clean": "This notification completed your practical before you did."
+    },
+    "canteen-queue": {
+      "clean": "The canteen queue has started producing smaller queues."
+    },
+    "profile-aura": {
+      "clean": "Your outfit gets seven seconds of imaginary paparazzi."
+    },
+    "paper-plane": {
+      "clean": "A paper plane has kindly become a very small runway."
+    },
+    "loop-receipt": {
+      "clean": "Keep this receipt. It proves today already happened."
+    },
+    "club-interview": {
+      "clean": "Press Interact to accept the only club that meets during lunch."
+    },
+    "roll-credit": {
+      "clean": "Credits: Corridor plant played itself. Corridor plant expects royalties."
+    },
+    "fake-checkpoint": {
+      "clean": "I’m standing next to the save marker. That doesn’t make me the save marker."
+    },
+    "objective-editor": {
+      "clean": "New optional objective: press Interact to approve the word ‘optional’."
+    },
+    "moon-form": {
+      "clean": "The Moon is late. It needs a signed note from Earth."
+    },
+    "concession": {
+      "clean": "You’re running on fumes. Here’s a top-up. Still absent tomorrow."
+    },
+    "red-tape": {
+      "clean": "An invisible form asks you to briefly walk slower."
+    },
+    "roll-credit-signed": {
+      "clean": "I took myself off the credits. I was only marked present for half of them."
+    }
+  },
+  "events": [
+    {
+      "id": "attendance-updated",
+      "title": "Attendance updated",
+      "category": "npc",
+      "effect": "notice",
+      "line": "attendance-updated",
+      "speaker": "Attendance Ghost",
+      "portrait": "attendance-ghost",
+      "weight": 3,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "npc",
+      "when": {
+        "maxAttendance": 74.99
+      }
+    },
+    {
+      "id": "bro-needs-500",
+      "title": "Bro needs ₹500",
+      "category": "challenge",
+      "effect": "challenge",
+      "line": "bro-needs-500",
+      "speaker": "Bro.exe",
+      "portrait": "bro-exe",
+      "weight": 4,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 8000,
+      "group": "optional",
+      "stake": 1
+    },
+    {
+      "id": "mom-calling",
+      "title": "Mom Calling",
+      "category": "notification",
+      "effect": "challenge",
+      "line": "mom-calling",
+      "speaker": "Mom Bot",
+      "portrait": "mom-bot",
+      "weight": 5,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 8000,
+      "group": "optional"
+    },
+    {
+      "id": "monday-detected",
+      "title": "Monday detected",
+      "category": "environment",
+      "effect": "gravity",
+      "line": "monday-detected",
+      "weight": 6,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 6000,
+      "group": "pace",
+      "when": {
+        "minProgress": 35,
+        "minEnemyDistance": 480,
+        "minIdle": 5000
+      }
+    },
+    {
+      "id": "backbencher-privilege",
+      "title": "Backbencher privilege",
+      "category": "power",
+      "effect": "cover",
+      "line": "backbencher-privilege",
+      "weight": 7,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "power"
+    },
+    {
+      "id": "delulu-mode",
+      "title": "Delulu mode",
+      "category": "environment",
+      "effect": "platform",
+      "line": "delulu-mode",
+      "weight": 3,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "environment",
+      "when": {
+        "minEnemyDistance": 450
+      }
+    },
+    {
+      "id": "low-battery",
+      "title": "Low battery cosplay",
+      "category": "notification",
+      "effect": "notice",
+      "line": "low-battery",
+      "weight": 4,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "notification"
+    },
+    {
+      "id": "network-error",
+      "title": "Network error",
+      "category": "notification",
+      "effect": "notice",
+      "line": "network-error",
+      "weight": 5,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "notification"
+    },
+    {
+      "id": "main-character",
+      "title": "Main character syndrome",
+      "category": "environment",
+      "effect": "spotlight",
+      "line": "main-character",
+      "weight": 6,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "environment"
+    },
+    {
+      "id": "academic-comeback",
+      "title": "Academic comeback",
+      "category": "power",
+      "effect": "boost",
+      "line": "academic-comeback",
+      "weight": 7,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "power"
+    },
+    {
+      "id": "crush-nearby",
+      "title": "Crush nearby",
+      "category": "dialogue",
+      "effect": "awkward",
+      "line": "crush-nearby",
+      "weight": 3,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "dialogue"
+    },
+    {
+      "id": "principal-inspection",
+      "title": "Principal inspection",
+      "category": "jumpscare",
+      "effect": "scare",
+      "line": "principal-inspection",
+      "speaker": "Principal",
+      "portrait": "principal",
+      "entrance": "hud",
+      "weight": 4,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 3200,
+      "group": "scare",
+      "once": "level",
+      "probability": 0.3,
+      "when": {
+        "minEnemyDistance": 450
+      }
+    },
+    {
+      "id": "deadline-advanced",
+      "title": "Deadline advanced",
+      "category": "objective",
+      "effect": "challenge",
+      "line": "deadline-advanced",
+      "weight": 5,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 8000,
+      "group": "optional"
+    },
+    {
+      "id": "topper-aura",
+      "title": "Topper aura",
+      "category": "npc",
+      "effect": "notice",
+      "line": "topper-aura",
+      "speaker": "Topper",
+      "portrait": "topper",
+      "weight": 6,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "npc"
+    },
+    {
+      "id": "canon-event",
+      "title": "Canon event",
+      "category": "npc",
+      "effect": "notice",
+      "line": "canon-event",
+      "speaker": "Bro.exe",
+      "portrait": "bro-exe",
+      "weight": 7,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "npc"
+    },
+    {
+      "id": "samosa-tax",
+      "title": "Samosa tax",
+      "category": "challenge",
+      "effect": "challenge",
+      "line": "samosa-tax",
+      "speaker": "Samosa Goblin",
+      "portrait": "samosa-goblin",
+      "weight": 3,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 8000,
+      "group": "optional",
+      "stake": 1
+    },
+    {
+      "id": "brain-loading",
+      "title": "Brain.exe is loading",
+      "category": "fourth-wall",
+      "effect": "challenge",
+      "line": "brain-loading",
+      "weight": 4,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 8000,
+      "group": "optional",
+      "travel": 90
+    },
+    {
+      "id": "guest-appearance",
+      "title": "Guest appearance",
+      "category": "dialogue",
+      "effect": "notice",
+      "line": "guest-appearance",
+      "speaker": "Attendance Ghost",
+      "portrait": "attendance-ghost",
+      "weight": 5,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "dialogue",
+      "when": {
+        "maxAttendance": 68
+      }
+    },
+    {
+      "id": "under-desk",
+      "title": "Under-desk interview",
+      "category": "jumpscare",
+      "effect": "scare",
+      "line": "under-desk",
+      "speaker": "Bro.exe",
+      "portrait": "bro-exe",
+      "entrance": "left",
+      "weight": 6,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 3200,
+      "group": "scare",
+      "once": "level",
+      "probability": 0.3
+    },
+    {
+      "id": "notification-hijack",
+      "title": "Notification hijack",
+      "category": "jumpscare",
+      "effect": "scare",
+      "line": "notification-hijack",
+      "speaker": "Mom Bot",
+      "portrait": "mom-bot",
+      "entrance": "right",
+      "weight": 7,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 3200,
+      "group": "scare",
+      "once": "level",
+      "probability": 0.3
+    },
+    {
+      "id": "golden-samosa",
+      "title": "The Golden Samosa",
+      "category": "easter-egg",
+      "effect": "scare",
+      "line": "golden-samosa",
+      "speaker": "Samosa Goblin",
+      "portrait": "samosa-goblin",
+      "entrance": "hud",
+      "weight": 1,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 3200,
+      "group": "scare",
+      "once": "session",
+      "probability": 0.12,
+      "when": {
+        "minProgress": 50
+      }
+    },
+    {
+      "id": "idle-narrator",
+      "title": "Still there?",
+      "category": "jumpscare",
+      "effect": "scare",
+      "line": "idle-narrator",
+      "speaker": "Narrator",
+      "portrait": "backbencher",
+      "entrance": "left",
+      "weight": 4,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 3200,
+      "group": "scare",
+      "once": "level",
+      "probability": 0.3,
+      "when": {
+        "minIdle": 15000
+      }
+    },
+    {
+      "id": "ghost-hud",
+      "title": "From the attendance bar",
+      "category": "jumpscare",
+      "effect": "scare",
+      "line": "ghost-hud",
+      "speaker": "Attendance Ghost",
+      "portrait": "attendance-ghost",
+      "entrance": "right",
+      "weight": 5,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 3200,
+      "group": "scare",
+      "once": "level",
+      "probability": 0.3
+    },
+    {
+      "id": "deadline-spinner",
+      "title": "Deadline buffering",
+      "category": "debuff",
+      "effect": "slow",
+      "line": "deadline-spinner",
+      "weight": 6,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "pace",
+      "when": {
+        "minEnemyDistance": 500,
+        "minIdle": 5000
+      }
+    },
+    {
+      "id": "aura-minus",
+      "title": "Aura minus infinity",
+      "category": "dialogue",
+      "effect": "notice",
+      "line": "aura-minus",
+      "speaker": "Narrator",
+      "weight": 7,
+      "priority": 2,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "dialogue",
+      "when": {
+        "minFailures": 1
+      }
+    },
+    {
+      "id": "samosa-defeat",
+      "title": "Lunch won",
+      "category": "dialogue",
+      "effect": "notice",
+      "line": "samosa-defeat",
+      "speaker": "Samosa Goblin",
+      "portrait": "samosa-goblin",
+      "weight": 3,
+      "priority": 2,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "dialogue",
+      "when": {
+        "minFailures": 1
+      }
+    },
+    {
+      "id": "respectful-skill",
+      "title": "Skill issue, respectfully",
+      "category": "dialogue",
+      "effect": "notice",
+      "line": "respectful-skill",
+      "speaker": "Narrator",
+      "weight": 4,
+      "priority": 2,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "dialogue",
+      "when": {
+        "minFailures": 1
+      }
+    },
+    {
+      "id": "bhai-confidence",
+      "title": "Confidence report",
+      "category": "dialogue",
+      "effect": "notice",
+      "line": "bhai-confidence",
+      "speaker": "Narrator",
+      "weight": 5,
+      "priority": 2,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "dialogue",
+      "when": {
+        "minFailures": 1
+      }
+    },
+    {
+      "id": "come-back-later",
+      "title": "Comeback postponed",
+      "category": "dialogue",
+      "effect": "notice",
+      "line": "come-back-later",
+      "speaker": "Narrator",
+      "weight": 6,
+      "priority": 2,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "dialogue",
+      "when": {
+        "minFailures": 1
+      }
+    },
+    {
+      "id": "ghost-review",
+      "title": "Ghost review",
+      "category": "dialogue",
+      "effect": "notice",
+      "line": "ghost-review",
+      "speaker": "Attendance Ghost",
+      "portrait": "attendance-ghost",
+      "weight": 7,
+      "priority": 2,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "dialogue",
+      "when": {
+        "minFailures": 1
+      }
+    },
+    {
+      "id": "downfall-counter",
+      "title": "Downfall counter",
+      "category": "dialogue",
+      "effect": "notice",
+      "line": "downfall-counter",
+      "speaker": "Narrator",
+      "weight": 3,
+      "priority": 2,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "dialogue",
+      "when": {
+        "minFailures": 2
+      }
+    },
+    {
+      "id": "system-review",
+      "title": "System review",
+      "category": "dialogue",
+      "effect": "notice",
+      "line": "system-review",
+      "speaker": "Narrator",
+      "weight": 4,
+      "priority": 2,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "dialogue",
+      "when": {
+        "minFailures": 2
+      }
+    },
+    {
+      "id": "half-mark",
+      "title": "Half mark detected",
+      "category": "popup",
+      "effect": "notice",
+      "line": "half-mark",
+      "weight": 5,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "popup"
+    },
+    {
+      "id": "proxy-service",
+      "title": "Proxy service",
+      "category": "notification",
+      "effect": "notice",
+      "line": "proxy-service",
+      "weight": 6,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "notification"
+    },
+    {
+      "id": "library-fine",
+      "title": "Library fine",
+      "category": "popup",
+      "effect": "notice",
+      "line": "library-fine",
+      "weight": 7,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "popup"
+    },
+    {
+      "id": "extra-sheet",
+      "title": "Extra sheet",
+      "category": "fourth-wall",
+      "effect": "notice",
+      "line": "extra-sheet",
+      "weight": 3,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "fourth-wall"
+    },
+    {
+      "id": "pocket-chai",
+      "title": "Pocket chai",
+      "category": "power",
+      "effect": "boost",
+      "line": "pocket-chai",
+      "weight": 4,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "power"
+    },
+    {
+      "id": "quiet-period",
+      "title": "Quiet period",
+      "category": "power",
+      "effect": "cover",
+      "line": "quiet-period",
+      "weight": 5,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "power"
+    },
+    {
+      "id": "mess-menu",
+      "title": "Mess menu leaked",
+      "category": "notification",
+      "effect": "notice",
+      "line": "mess-menu",
+      "weight": 6,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "notification"
+    },
+    {
+      "id": "wrong-room",
+      "title": "Wrong room conviction",
+      "category": "popup",
+      "effect": "notice",
+      "line": "wrong-room",
+      "weight": 7,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "popup"
+    },
+    {
+      "id": "print-jam",
+      "title": "Printer status",
+      "category": "popup",
+      "effect": "notice",
+      "line": "print-jam",
+      "weight": 3,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "popup"
+    },
+    {
+      "id": "receipt",
+      "title": "Sent from the computer lab",
+      "category": "notification",
+      "effect": "notice",
+      "line": "receipt",
+      "weight": 4,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "notification"
+    },
+    {
+      "id": "canteen-queue",
+      "title": "Queue theory",
+      "category": "popup",
+      "effect": "notice",
+      "line": "canteen-queue",
+      "weight": 5,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "popup"
+    },
+    {
+      "id": "profile-aura",
+      "title": "Uniform detected",
+      "category": "environment",
+      "effect": "spotlight",
+      "line": "profile-aura",
+      "weight": 6,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "environment"
+    },
+    {
+      "id": "paper-plane",
+      "title": "Paper-plane runway",
+      "category": "environment",
+      "effect": "platform",
+      "line": "paper-plane",
+      "weight": 7,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "environment"
+    },
+    {
+      "id": "loop-receipt",
+      "title": "Time loop receipt",
+      "category": "fourth-wall",
+      "effect": "notice",
+      "line": "loop-receipt",
+      "weight": 3,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "fourth-wall"
+    },
+    {
+      "id": "club-interview",
+      "title": "Club interview",
+      "category": "challenge",
+      "effect": "challenge",
+      "line": "club-interview",
+      "weight": 4,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 8000,
+      "group": "optional"
+    },
+    {
+      "id": "roll-credit",
+      "title": "Unpaid extra",
+      "category": "easter-egg",
+      "effect": "notice",
+      "line": "roll-credit",
+      "weight": 1,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "easter-egg",
+      "once": "session",
+      "probability": 0.12
+    },
+    {
+      "id": "fake-checkpoint",
+      "title": "Definitely a checkpoint",
+      "category": "fourth-wall",
+      "effect": "notice",
+      "line": "fake-checkpoint",
+      "speaker": "Attendance Ghost",
+      "portrait": "attendance-ghost",
+      "weight": 6,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "fourth-wall",
+      "authored": true
+    },
+    {
+      "id": "objective-editor",
+      "title": "Narrator edits the objective",
+      "category": "objective",
+      "effect": "challenge",
+      "line": "objective-editor",
+      "speaker": "Narrator",
+      "weight": 7,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 8000,
+      "group": "optional",
+      "authored": true
+    },
+    {
+      "id": "moon-form",
+      "title": "Moon permission slip",
+      "category": "popup",
+      "effect": "notice",
+      "line": "moon-form",
+      "weight": 3,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "popup"
+    },
+    {
+      "id": "concession",
+      "title": "Small mercies",
+      "category": "power",
+      "effect": "boost",
+      "line": "concession",
+      "speaker": "Attendance Ghost",
+      "portrait": "attendance-ghost",
+      "weight": 4,
+      "priority": 2,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "power",
+      "when": {
+        "maxHealth": 1
+      }
+    },
+    {
+      "id": "red-tape",
+      "title": "Red tape",
+      "category": "debuff",
+      "effect": "slow",
+      "line": "red-tape",
+      "weight": 5,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "pace",
+      "when": {
+        "minEnemyDistance": 500,
+        "minIdle": 5000
+      }
+    },
+    {
+      "id": "roll-credit-signed",
+      "title": "The credits object",
+      "category": "fourth-wall",
+      "effect": "notice",
+      "line": "roll-credit-signed",
+      "speaker": "Attendance Ghost",
+      "portrait": "attendance-ghost",
+      "weight": 6,
+      "priority": 1,
+      "cooldown": 90000,
+      "duration": 4300,
+      "group": "fourth-wall"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "canteen-royale",
+  "title": "Canteen Royale",
+  "description": "Catch the runaway samosa with F. Check the prize tray before you leave.",
+  "theme": "canteen",
+  "width": 2320,
+  "height": 400,
+  "version": "1.0.0",
+  "chapter": "college-is-cursed",
+  "difficulty": "medium",
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2320,
+    "height": 400
+  },
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 302,
+      "width": 38,
+      "height": 50
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 2220,
+      "y": 308,
+      "width": 105,
+      "height": 86
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1970,
+      "y": 312,
+      "width": 36,
+      "height": 40
+    },
+    {
+      "kind": "enemy",
+      "id": "snack",
+      "x": 400,
+      "y": 315,
+      "width": 45,
+      "height": 62,
+      "ref": "samosa",
+      "dormant": false,
+      "range": 80
+    },
+    {
+      "kind": "moving",
+      "id": "dining-table",
+      "x": 770,
+      "y": 320,
+      "width": 120,
+      "height": 33
+    },
+    {
+      "kind": "falling",
+      "id": "tray",
+      "x": 1060,
+      "y": 176,
+      "width": 68,
+      "height": 24
+    },
+    {
+      "kind": "box",
+      "id": "crate",
+      "x": 1260,
+      "y": 316,
+      "width": 37,
+      "height": 44
+    },
+    {
+      "kind": "switch",
+      "id": "kitchen-cut",
+      "x": 1390,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "KITCHEN SHORTCUT [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "prize-tray",
+      "x": 2065,
+      "y": 302,
+      "width": 138,
+      "height": 130,
+      "text": "VICTORY TRAY [E]"
+    },
+    {
+      "kind": "npc",
+      "id": "mini",
+      "x": 2140,
+      "y": 300,
+      "width": 55,
+      "height": 72,
+      "ref": "samosa",
+      "dormant": true,
+      "temper": "hostile",
+      "health": 2
+    }
+  ],
+  "objectives": [
+    {
+      "id": "caught",
+      "type": "retrieve",
+      "title": "Catch the last samosa",
+      "target": "snack",
+      "after": []
+    },
+    {
+      "id": "fake-end",
+      "type": "switch",
+      "title": "Check the victory tray",
+      "target": "prize-tray",
+      "after": [
+        "caught"
+      ]
+    },
+    {
+      "id": "mini-defeat",
+      "type": "boss",
+      "title": "Defeat the bite-sized champion",
+      "target": "mini",
+      "after": [
+        "fake-end"
+      ]
+    }
+  ],
+  "completion": [
+    "mini-defeat"
+  ],
+  "events": [
+    {
+      "id": "cut",
+      "when": "interact",
+      "target": "kitchen-cut",
+      "actions": [
+        {
+          "type": "teleport",
+          "target": "player",
+          "x": 1620,
+          "y": 303
+        }
+      ]
+    },
+    {
+      "id": "fake-victory",
+      "when": "objective",
+      "target": "caught",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Snack secured. Surely this is the end."
+        }
+      ]
+    },
+    {
+      "id": "round-two",
+      "when": "objective",
+      "target": "fake-end",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "mini"
+        },
+        {
+          "type": "music",
+          "target": "office"
+        },
+        {
+          "type": "dialogue",
+          "text": "ROUND TWO: The samosa is snack-sized and furious."
+        }
+      ]
+    }
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "canteen",
+  "music": "canteen",
+  "seed": 573,
+  "parTime": 70,
+  "rewards": [
+    "canteen-royale-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "college-story",
+    "college-canteen",
+    "paper-throw"
+  ],
+  "goalCount": 0
+}

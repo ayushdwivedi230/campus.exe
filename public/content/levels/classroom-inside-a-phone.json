@@ -1,0 +1,178 @@
+{
+  "id": "classroom-inside-a-phone",
+  "title": "Classroom Inside a Phone",
+  "description": "Duck past the teacher, mute the alert, and open the home-screen door.",
+  "chapter": "reality-corrupted",
+  "version": "1.0.0",
+  "difficulty": "medium",
+  "theme": "office",
+  "assetBundle": "office",
+  "music": "office",
+  "width": 2020,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2020,
+    "height": 400
+  },
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "seed": 754,
+  "parTime": 70,
+  "prerequisites": [],
+  "rewards": [
+    "classroom-inside-a-phone-merit"
+  ],
+  "goalCount": 0,
+  "mechanics": [
+    "reality-story",
+    "digital-feed",
+    "stealth"
+  ],
+  "entities": [
+    {
+      "kind": "spawn",
+      "id": "start",
+      "x": 130,
+      "y": 303,
+      "width": 48,
+      "height": 54
+    },
+    {
+      "kind": "checkpoint",
+      "id": "save",
+      "x": 1690,
+      "y": 312,
+      "width": 50,
+      "height": 55
+    },
+    {
+      "kind": "exit",
+      "id": "exit",
+      "x": 1925,
+      "y": 305,
+      "width": 115,
+      "height": 95
+    },
+    {
+      "kind": "npc",
+      "id": "teacher",
+      "x": 980,
+      "y": 300,
+      "width": 55,
+      "height": 75,
+      "ref": "professor",
+      "dormant": true
+    },
+    {
+      "kind": "desk",
+      "id": "cover",
+      "x": 705,
+      "y": 281,
+      "width": 125,
+      "height": 21,
+      "dormant": false
+    },
+    {
+      "kind": "moving",
+      "id": "app-icon",
+      "x": 1230,
+      "y": 278,
+      "width": 124,
+      "height": 19,
+      "dormant": false
+    },
+    {
+      "kind": "switch",
+      "id": "mute",
+      "x": 502,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "MUTE CLASSROOM [E]"
+    },
+    {
+      "kind": "switch",
+      "id": "home",
+      "x": 1610,
+      "y": 250,
+      "width": 144,
+      "height": 200,
+      "text": "HOME BUTTON [E]"
+    },
+    {
+      "id": "comedy-notification-hijack",
+      "kind": "region",
+      "x": 320,
+      "y": 286,
+      "width": 92,
+      "height": 152
+    }
+  ],
+  "events": [
+    {
+      "id": "lesson",
+      "when": "objective",
+      "target": "silenced",
+      "actions": [
+        {
+          "type": "spawn",
+          "target": "teacher"
+        },
+        {
+          "type": "stun",
+          "target": "teacher",
+          "value": 4500
+        },
+        {
+          "type": "dialogue",
+          "text": "Notifications muted. The teacher’s eyebrows remain online."
+        }
+      ]
+    },
+    {
+      "id": "launcher",
+      "when": "objective",
+      "target": "home-screen",
+      "actions": [
+        {
+          "type": "despawn",
+          "target": "teacher"
+        }
+      ]
+    },
+    {
+      "id": "cue-notification-hijack",
+      "when": "enter",
+      "target": "comedy-notification-hijack",
+      "actions": [
+        {
+          "type": "comedy",
+          "target": "notification-hijack"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "silenced",
+      "type": "switch",
+      "title": "Mute the notifications",
+      "target": "mute",
+      "after": []
+    },
+    {
+      "id": "home-screen",
+      "type": "switch",
+      "title": "Press Home",
+      "target": "home",
+      "after": [
+        "silenced"
+      ]
+    }
+  ],
+  "completion": [
+    "home-screen"
+  ]
+}

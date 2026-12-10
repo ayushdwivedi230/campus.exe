@@ -1,0 +1,417 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "version": {
+   "type": "string",
+   "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+  },
+  "chapters": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "thumbnail": {
+      "type": "string"
+     },
+     "theme": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+     },
+     "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "arc": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "arc"
+      ]
+     },
+     "unlock": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9-]{0,79}$"
+      },
+      "maxItems": 4096
+     },
+     "levels": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9-]{0,79}$"
+      },
+      "maxItems": 4096
+     },
+     "dependencies": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9-]{0,79}$"
+      },
+      "maxItems": 4096
+     },
+     "version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+     },
+     "availability": {
+      "enum": [
+       "free",
+       "premium"
+      ]
+     },
+     "localization": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "description": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "title",
+        "description"
+       ]
+      }
+     },
+     "order": {
+      "type": "integer"
+     },
+     "enabled": {
+      "type": "boolean"
+     },
+     "track": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "description",
+     "thumbnail",
+     "theme",
+     "story",
+     "unlock",
+     "levels",
+     "dependencies",
+     "version",
+     "availability",
+     "localization",
+     "order",
+     "enabled",
+     "track"
+    ]
+   },
+   "maxItems": 4096
+  },
+  "levels": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+     },
+     "chapter": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+     },
+     "version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+     }
+    },
+    "required": [
+     "id",
+     "chapter",
+     "version"
+    ]
+   },
+   "maxItems": 4096
+  },
+  "enemies": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+     },
+     "version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+     }
+    },
+    "required": [
+     "id",
+     "version"
+    ]
+   },
+   "maxItems": 4096
+  },
+  "objects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+     },
+     "version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+     }
+    },
+    "required": [
+     "id",
+     "version"
+    ]
+   },
+   "maxItems": 4096
+  },
+  "bosses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+     },
+     "version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+     }
+    },
+    "required": [
+     "id",
+     "version"
+    ]
+   },
+   "maxItems": 4096
+  },
+  "dialoguePacks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+     },
+     "version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+     },
+     "lines": {
+      "type": "object",
+      "propertyNames": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9-]{0,79}$"
+      },
+      "additionalProperties": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "version",
+     "lines"
+    ]
+   },
+   "maxItems": 4096
+  },
+  "eventPacks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+     },
+     "version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+     },
+     "events": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "when": {
+         "enum": [
+          "enter",
+          "interact",
+          "timer",
+          "defeat",
+          "objective",
+          "resource",
+          "choice",
+          "collect",
+          "random",
+          "phase"
+         ]
+        },
+        "target": {
+         "type": "string",
+         "pattern": "^[a-z][a-z0-9-]{0,79}$"
+        },
+        "value": {
+         "type": "number"
+        },
+        "actions": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "type": {
+            "enum": [
+             "spawn",
+             "despawn",
+             "move",
+             "animate",
+             "dialogue",
+             "objective",
+             "flag",
+             "gravity",
+             "hazard",
+             "teleport",
+             "door",
+             "cinematic",
+             "chase",
+             "scare",
+             "resource",
+             "checkpoint",
+             "phase",
+             "music",
+             "power"
+            ]
+           },
+           "target": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,79}$"
+           },
+           "value": {
+            "type": "number"
+           },
+           "x": {
+            "type": "number"
+           },
+           "y": {
+            "type": "number"
+           },
+           "text": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "type"
+          ]
+         },
+         "maxItems": 4096,
+         "minItems": 1
+        }
+       },
+       "required": [
+        "id",
+        "when",
+        "actions"
+       ]
+      },
+      "maxItems": 4096
+     }
+    },
+    "required": [
+     "id",
+     "version",
+     "events"
+    ]
+   },
+   "maxItems": 4096
+  },
+  "assetBundles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+     },
+     "version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+     },
+     "background": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+     },
+     "assets": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 4096
+     }
+    },
+    "required": [
+     "id",
+     "version",
+     "background",
+     "assets"
+    ]
+   },
+   "maxItems": 4096
+  }
+ },
+ "required": [
+  "version",
+  "chapters",
+  "levels",
+  "enemies",
+  "objects",
+  "bosses",
+  "dialoguePacks",
+  "eventPacks",
+  "assetBundles"
+ ]
+}

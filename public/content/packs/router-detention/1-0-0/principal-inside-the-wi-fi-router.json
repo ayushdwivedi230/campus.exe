@@ -1,0 +1,136 @@
+{
+  "id": "principal-inside-the-wi-fi-router",
+  "version": "1.0.0",
+  "chapter": "router-detention",
+  "title": "Principal Inside the Wi-Fi Router",
+  "description": "Collect two missing packets and reboot the staff Wi-Fi.",
+  "difficulty": "easy",
+  "theme": "campus",
+  "width": 1080,
+  "height": 400,
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1080,
+    "height": 400
+  },
+  "entities": [
+    {
+      "id": "start",
+      "kind": "spawn",
+      "x": 130,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "x": 1000,
+      "y": 300,
+      "width": 51,
+      "height": 84
+    },
+    {
+      "id": "save",
+      "kind": "checkpoint",
+      "x": 740,
+      "y": 300,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "bench",
+      "kind": "desk",
+      "x": 360,
+      "y": 306,
+      "width": 120,
+      "height": 28
+    },
+    {
+      "id": "ledge",
+      "kind": "desk",
+      "x": 570,
+      "y": 260,
+      "width": 124,
+      "height": 20
+    },
+    {
+      "id": "pass-a",
+      "kind": "item",
+      "x": 360,
+      "y": 253,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "pass-b",
+      "kind": "item",
+      "x": 570,
+      "y": 199,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "vent",
+      "kind": "secret",
+      "x": 820,
+      "y": 309,
+      "width": 60,
+      "height": 80
+    },
+    {
+      "id": "modem",
+      "kind": "region",
+      "x": 205,
+      "y": 309,
+      "width": 80,
+      "height": 86
+    }
+  ],
+  "events": [
+    {
+      "id": "login",
+      "when": "enter",
+      "target": "modem",
+      "actions": [
+        {
+          "type": "dialogue",
+          "text": "Principal: WHO changed the staff Wi-Fi password to PresentSir?!"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "main",
+      "type": "collect",
+      "title": "Recover both missing Wi-Fi packets",
+      "count": 2
+    },
+    {
+      "id": "find-vent",
+      "type": "discover",
+      "title": "Find the forbidden guest network",
+      "target": "vent",
+      "optional": true
+    }
+  ],
+  "completion": [
+    "main"
+  ],
+  "dialoguePack": "campus-lines",
+  "eventPack": "standard",
+  "assetBundle": "campus",
+  "music": "campus",
+  "parTime": 40,
+  "seed": 404,
+  "rewards": [
+    "router-merit"
+  ],
+  "prerequisites": [],
+  "mechanics": [
+    "platforming"
+  ],
+  "goalCount": 2
+}
